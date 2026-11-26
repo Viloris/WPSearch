@@ -287,7 +287,9 @@ test("the language list saves added languages and restores them in the dropdown"
     children = render();
     feed = children.find((child) => child.type === noop && child.props.setSelectLanguage);
     const restoredSelect = getLanguageSelect(ArticleHeader, feed.props);
-    assert.deepEqual(React.Children.toArray(restoredSelect.props.children).map((option) => option.props.value), [
+    assert.deepEqual(React.Children.toArray(restoredSelect.props.children)
+        .filter((child) => child.type === "option")
+        .map((option) => option.props.value), [
         "en", "hu", "de", "fr", "default"
     ]);
 
