@@ -9,8 +9,12 @@ import React from "react";
  */
 export function WikipediaLink({ title }) {
     return (
-        <p style={{ marginTop: "0.5em", marginBottom: "0.5em" }}>
-            <strong>
+        <p style={{
+            marginTop: "0.5em",
+            marginBottom: "0.5em",
+            color: "var(--simple-wikipedia-search-main-text, var(--main-text))"
+        }}>
+            <strong style={{ color: "inherit" }}>
                 {title}
             </strong>
         </p>
