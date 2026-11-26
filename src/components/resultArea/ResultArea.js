@@ -1,4 +1,5 @@
 import React from "react";
+import "../styles/ResultArea.scss";
 import { getSettings } from "../../settings/settings";
 import { ResultSection } from "./resultSection/ResultSection";
 import InfoBar from "./InfoBar";
