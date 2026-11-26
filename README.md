@@ -23,8 +23,8 @@ WPSearch is a small webextension that lets you look up Wikipedia articles in a f
 
 ### Requirements
 
-- Node.js 16+ (tested on 18.x)
-- npm or yarn
+- Node.js and npm; see the verified versions and installation instructions in
+  [Building & Packaging](#-building--packaging).
 
 ### Quick start
 
@@ -58,7 +58,7 @@ Directory highlights:
 src/           # React components, background scripts, shared utilities
 dev/           # intermediate build outputs for manual testing
 temp/          # packaged output during build
-web-ext-artifacts/  # built ZIPs for publishing
+dist/          # built ZIPs for publishing
 ```
 
 Configuration files:
@@ -70,7 +70,7 @@ Configuration files:
 
 ```bash
 npm run watch-dev      # development build with source maps
-npm run build          # production build into temp/ and web-ext-artifacts/
+npm run build          # production build into temp/ and dist/
 npm run open-analyzer  # open bundle analyzer on localhost
 ```
 
@@ -88,10 +88,67 @@ Currently there are no automated tests in the repo; contributors are encouraged 
 
 ## 🧩 Building & Packaging
 
-To create production packages for upload to extension stores:
+### Environment
 
-1. `npm run build` – results land in `temp/browser/` and zipped archives in `web-ext-artifacts/`.
-2. Use `web-ext` CLI or manual packaging if further signing is required.
+The production build was verified on openSUSE Tumbleweed 20261123, Linux x86_64,
+with Node.js **20.17.0** and npm **10.8.2**. Install Node.js 20.17.0 from the
+[official Node.js distribution](https://nodejs.org/download/release/v20.17.0/);
+it includes npm. Check both versions with `node --version` and `npm --version`.
+If npm is not 10.8.2, install that version using `npm install -g npm@10.8.2`.
+Internet access is needed to install dependencies from the npm registry.
+
+The npm dependencies and build tools are pinned in `package-lock.json`; `npm ci`
+installs them, including webpack 5.105.2, Babel 7.29.0 and Sass 1.97.3. No
+separate installation of those tools is required.
+
+### Rebuilding from the source archive
+
+1. Extract the `copiedSource-wikipedia-search-<version>.zip` source archive and
+   open a terminal in the extracted directory containing `package.json`.
+   Alternatively, use the repository at the exact revision used for the release.
+2. Verify that Node.js and npm match the versions above, then install the locked
+   dependencies:
+
+   ```bash
+   npm ci
+   ```
+
+3. Build the production extension:
+
+   ```bash
+   npm run build
+   ```
+
+   This invokes `webpack --config webpack.config.dist.js`. It produces the
+   unpacked extensions in `temp/firefox/` and `temp/chrome/`, the corresponding
+   `dist/wikipedia-search-for-firefox-<version>.zip` and
+   `dist/wikipedia-search-for-chrome-<version>.zip`, and a new source archive
+   in `dist/`. The version comes from the respective source manifest. The
+   `temp/firefox/` and `temp/chrome/` build directories are cleaned during the
+   build.
+
+4. To compare the rebuilt Firefox package with the unsigned package submitted
+   for review, extract each into a separate empty directory and compare their
+   contents. On Linux, with `unzip` and `diff` installed:
+
+   ```bash
+   original=$(mktemp -d)
+   rebuilt=$(mktemp -d)
+   unzip -q /absolute/path/to/submitted-firefox.zip -d "$original"
+   unzip -q dist/wikipedia-search-for-firefox-<version>.zip -d "$rebuilt"
+   diff -qr "$original" "$rebuilt"
+   ```
+
+   Replace both example paths, including `<version>`, with the actual filenames.
+   No output from `diff` means the extracted files are identical. ZIP archives
+   themselves may differ because their timestamps are generated at build time.
+   Compare unsigned packages: store signing can add or change archive files.
+
+The source archive contains the editable `src/` files, webpack configuration,
+and dependency manifests. Webpack bundles and minifies the extension JavaScript,
+Babel transforms JavaScript/JSX, Sass compiles SCSS, and HTML and CSS are emitted
+as part of the build. `npm run build` is the build script; no additional manual
+code generation is required. Signing, if needed, is a separate store step.
 
 ## 🤝 Contributing
 

@@ -96,6 +96,9 @@ module.exports = [
   },
   {
     mode: "production",
+    optimization: {
+      minimize: false
+    },
     resolve: {
       alias: {
         src: path.resolve(__dirname, "src/")
