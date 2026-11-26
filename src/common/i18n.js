@@ -47,6 +47,11 @@ export function getSecondLangText() {
     return getLocaleMessage(`lang_${getSecondTargetLang()}`);
 }
 
+/**
+ * 
+ * @description get the UI language code of the browser
+ * @returns {string} the UI language code of the browser
+ */
 export function getUILanguage() {
     return browser.i18n.getUILanguage();
 }
