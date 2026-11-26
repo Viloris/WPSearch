@@ -14,7 +14,12 @@ import {
 } from "../../common/i18n";
 import { fetchWikiFullArticle } from "../../api/wikipediaApi";
 import ResultArea from "../../components/resultArea/ResultArea";
-import { getTabInfo, getWikipediaArticleUrl, getWikipediaName } from "../../common/urlUtils";
+import {
+  getTabInfo,
+  getWikipediaArticleUrl,
+  getWikipediaName,
+  getWikipediaLanguageCode
+} from "../../common/urlUtils";
 import { LoadingCaption } from "./LoadingCaption";
 import { handleToggleEnabledOnPage } from "../handleToggleEnabledOnPage";
 import { clearSearchHistory, getSearchHistory } from "../handleSearchHistory";
@@ -45,7 +50,9 @@ const getStoredFeedLanguageOptions = () => {
     if (!stored) return [];
     const options = JSON.parse(stored);
     if (Array.isArray(options) && options.every((option) => typeof option === "string" && option)) {
-      return [...new Set(options)];
+      return [...new Set(options.map((option) =>
+        getWikipediaLanguageCode(option) || option
+      ))];
     }
     log.warn(logDir, "Stored feed language options are invalid");
   } catch (error) {
@@ -217,8 +224,8 @@ export default function PopupPage() {
   const defaultLanguages = getDefaultLangs();
   const getDefaultWikipedias = () => {
     return [
-      getWikipediaName(defaultLanguages.targetLang),
-      getWikipediaName(defaultLanguages.secondTargetLang)
+      defaultLanguages.targetLang,
+      defaultLanguages.secondTargetLang
     ];
 
   }
@@ -539,7 +546,7 @@ export default function PopupPage() {
   };
 
   const handleAddFeedLanguage = (language) => {
-    const options = [...new Set([...feedLanguageOptions, language.name])];
+    const options = [...new Set([...feedLanguageOptions, language.value])];
     if (!saveFeedLanguageOptions(options)) return;
     setFeedLang(language.value);
     setSelectLanguage(false);
