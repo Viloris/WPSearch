@@ -1,6 +1,6 @@
 import React from "react";
 import { getLocaleMessage } from "../../../common/i18n";
-import HistoryIcon from "../../icons/history.svg";
+import HistoryIcon from "../../icons/history-solar.svg";
 
 export function EmptySearchLabel() {
     return (

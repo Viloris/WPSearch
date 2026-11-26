@@ -1,68 +1,6 @@
-.light-theme {
-  color-scheme: light;
-  --main-text: #172033;
-  --sub-text: #64748b;
-  --line: #e2e8f0;
-  --button: #cbd5e1;
-  --highlight: #2563eb;
-  --highlight-bg: #eff6ff;
-  --main-bg: #ffffff;
-  --confirm: #e11d48;
-  --error: #dc2626;
-  --warn: #d97706;
-  --success: #15803d;
-  --info: #2563eb;
-}
+@use "../../styles/theme";
 
-.dark-theme {
-  color-scheme: dark;
-  --main-text: #e2e8f0;
-  --sub-text: #94a3b8;
-  --line: #293548;
-  --button: #475569;
-  --highlight: #60a5fa;
-  --highlight-bg: #172b46;
-  --main-bg: #0f172a;
-  --confirm: #fb7185;
-  --error: #f87171;
-  --warn: #fbbf24;
-  --success: #4ade80;
-  --info: #60a5fa;
-}
-
-.system-theme {
-  color-scheme: light;
-  --main-text: #172033;
-  --sub-text: #64748b;
-  --line: #e2e8f0;
-  --button: #cbd5e1;
-  --highlight: #2563eb;
-  --highlight-bg: #eff6ff;
-  --main-bg: #ffffff;
-  --confirm: #e11d48;
-  --error: #dc2626;
-  --warn: #d97706;
-  --success: #15803d;
-  --info: #2563eb;
-}
-
-@media (prefers-color-scheme: dark) {
-  .system-theme {
-    color-scheme: dark;
-    --main-text: #e2e8f0;
-    --sub-text: #94a3b8;
-    --line: #293548;
-    --button: #475569;
-    --highlight: #60a5fa;
-    --highlight-bg: #172b46;
-    --main-bg: #0f172a;
-    --confirm: #fb7185;
-    --error: #f87171;
-    --warn: #fbbf24;
-    --success: #4ade80;
-    --info: #60a5fa;
-  }
-}
+@include theme.app-theme;
 
 html {
   --popup-border-radius: 12px;
@@ -167,6 +105,158 @@ body {
 
     > :not(#header):not(.next-results) {
       display: none;
+    }
+  }
+
+  .recent-search-terms {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    margin: 0 15px 10px;
+    color: var(--main-text);
+    font-size: 0.9em;
+
+    a {
+      color: var(--highlight);
+      cursor: pointer;
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+
+    .recent-search-separator {
+      margin: 0 0.5em;
+    }
+  }
+
+  .select-language-element {
+    display: flex;
+    flex-direction: column;
+    margin: 0 8px 8px;
+    overflow: hidden;
+    padding: 6px 0;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background-color: var(--main-bg);
+    color: var(--main-text);
+    font-size: 13px;
+
+    .select-language-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 0 10px 6px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--line);
+      font-weight: 650;
+    }
+
+    .select-language-close {
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .select-language-search {
+      position: relative;
+      margin: 0 10px 8px;
+
+      input {
+        box-sizing: border-box;
+        width: 100%;
+        height: 36px;
+        margin: 0;
+        padding: 8px 36px 8px 10px;
+        border: 1px solid var(--button);
+        border-radius: 8px;
+        outline: none;
+        background-color: var(--main-bg);
+        color: var(--main-text);
+        font: inherit;
+        transition:
+          border-color 140ms ease,
+          box-shadow 140ms ease;
+
+        &:hover,
+        &:focus {
+          border-color: var(--highlight);
+        }
+
+        &:focus-visible {
+          box-shadow: 0 0 0 3px color-mix(in srgb, var(--highlight) 18%, transparent);
+        }
+      }
+
+      .select-language-search-clear {
+        position: absolute;
+        top: 50%;
+        inset-inline-end: 6px;
+        transform: translateY(-50%);
+        color: var(--button);
+
+        &:hover,
+        &:focus-visible {
+          color: var(--highlight);
+        }
+      }
+    }
+
+    .select-language-body {
+      max-height: 350px;
+      padding: 0 10px;
+      overflow-y: auto;
+    }
+
+    ol {
+      margin: 0;
+      padding: 0 1em;
+      list-style: none;
+    }
+
+    li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 3px 0;
+    }
+
+    hr {
+      margin: 6px 0;
+      border: 0;
+      border-top: 1px solid var(--line);
+    }
+
+    button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      padding: 0;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--sub-text);
+      font: inherit;
+      cursor: pointer;
+
+      &:hover {
+        background-color: var(--highlight-bg);
+        color: var(--highlight);
+      }
+
+      &:focus-visible {
+        outline: 2px solid var(--highlight);
+        outline-offset: 1px;
+      }
+    }
+
+    button svg {
+      width: 14px;
+      height: 14px;
+      fill: currentColor;
     }
   }
 }

@@ -26,7 +26,10 @@ export default function FeaturedArticle({
   addToFavorites,
   removeFromFavorites,
   favorites,
-  fullArticles
+  fullArticles,
+  feedLanguageOptions,
+  setFeedLang,
+  setSelectLanguage
 }) {
   const [article, setArticle] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
@@ -141,6 +144,9 @@ export default function FeaturedArticle({
       {language && (
         <ArticleHeader
           language={language}
+          feedLanguageOptions={feedLanguageOptions}
+          setFeedLang={setFeedLang}
+          setSelectLanguage={setSelectLanguage}
         />
       )}
       {isLoading && <ArticleLabel

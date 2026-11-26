@@ -13,7 +13,6 @@ import {
   getUILanguage
 } from "../../common/i18n";
 import { fetchWikiFullArticle } from "../../api/wikipediaApi";
-import "../../components/styles/ResultArea.scss";
 import ResultArea from "../../components/resultArea/ResultArea";
 import { getTabInfo, getWikipediaArticleUrl, getWikipediaName } from "../../common/urlUtils";
 import { LoadingCaption } from "./LoadingCaption";
@@ -25,14 +24,35 @@ import { useDebouncedValue } from "../useDebouncedValue";
 import FavoritesPage from "./FavoritesPage";
 import MainNavigation from "./MainNavigation";
 import FeaturedArticle from "./FeaturedArticle";
+import { SelectLanguage } from "./SelectLanguage";
 import { FullArticleView } from "./fullArticleView";
 import NextResults from "./NextResults";
-import SearchIcon from "../icons/search-solar.svg";
 import { CONFIG } from "../../common/constans";
 import { extractTextFromHtml } from "../../common/htmlUtils";
+import { RecentSearch } from "./RecentSearch";
+import { EmptySearchCard } from "./emptySearchCard";
+import { getWikipediaLanguages } from "../../common/generateLangOptions";
+import { getDefaultLangs } from "../../settings/defaultSettings";
+
 const logDir = "popup/PopupPage";
 const { navigationMenu: { HOME, SEARCH, FAVORITES, HISTORY }, POPUP_REQUEST_STORAGE_KEY } = CONFIG;
 const POPUP_VIEW_STATE_KEY = "popupViewState";
+const FEED_LANGUAGE_OPTIONS_KEY = "popupFeedLanguageOptions";
+
+const getStoredFeedLanguageOptions = () => {
+  try {
+    const stored = localStorage.getItem(FEED_LANGUAGE_OPTIONS_KEY);
+    if (!stored) return [];
+    const options = JSON.parse(stored);
+    if (Array.isArray(options) && options.every((option) => typeof option === "string" && option)) {
+      return [...new Set(options)];
+    }
+    log.warn(logDir, "Stored feed language options are invalid");
+  } catch (error) {
+    log.warn(logDir, "Failed to restore feed language options", error);
+  }
+  return [];
+};
 
 const getStoredFullArticleHistory = () => {
   const storedHistory = localStorage.getItem("fullArticleHistory");
@@ -154,6 +174,8 @@ export default function PopupPage() {
   const [fullArticles, setFullArticles] = useState({});
   const fullArticlesRef = useRef({});
   const [fullArticleHistory, setFullArticleHistory] = useState(getStoredFullArticleHistory);
+  const [selectLanguage, setSelectLanguage] = useState(false);
+  const [feedLanguageOptions, setFeedLanguageOptions] = useState(getStoredFeedLanguageOptions);
   const activeFullArticle = fullArticleHistory.at(-1) || null;
   const fullArticleToRestore = useRef(activeFullArticle);
   const activeFullArticleState = activeFullArticle
@@ -190,6 +212,18 @@ export default function PopupPage() {
     searchRequest,
     searchRequest?.delay ?? 0
   );
+
+  const allWikipediaLanguages = getWikipediaLanguages();
+  const defaultLanguages = getDefaultLangs();
+  const getDefaultWikipedias = () => {
+    return [
+      getWikipediaName(defaultLanguages.targetLang),
+      getWikipediaName(defaultLanguages.secondTargetLang)
+    ];
+
+  }
+  const defaultFeedLanguages = [...new Set(getDefaultWikipedias())];
+  const pinnedLanguages = [...new Set([...defaultFeedLanguages, ...feedLanguageOptions])];
 
   useEffect(() => {
     localStorage.setItem("fullArticleHistory", JSON.stringify(fullArticleHistory));
@@ -486,6 +520,30 @@ export default function PopupPage() {
     localStorage.removeItem("fullArticleHistory");
   }, []);
 
+  const saveFeedLanguageOptions = (options) => {
+    try {
+      localStorage.setItem(FEED_LANGUAGE_OPTIONS_KEY, JSON.stringify(options));
+    } catch (error) {
+      log.error(logDir, "Failed to save feed language options", error);
+      return false;
+    }
+    setFeedLanguageOptions(options);
+    return true;
+  };
+
+  const handleAddFeedLanguage = (language) => {
+    const options = [...new Set([...feedLanguageOptions, language.name])];
+    if (!saveFeedLanguageOptions(options)) return;
+    setFeedLang(language.value);
+    setSelectLanguage(false);
+  };
+
+  const handleRemoveFeedLanguage = (language) => {
+    const options = feedLanguageOptions.filter((option) => option !== language);
+    if (!saveFeedLanguageOptions(options)) return;
+    setFeedLang(defaultFeedLanguages[0]);
+  };
+
   /* -------- init -------- */
 
   useEffect(() => {
@@ -562,7 +620,11 @@ export default function PopupPage() {
     <div
       className={[
         rtlLanguageClassName,
-        (activeView === FAVORITES || activeView === HISTORY || (activeView === SEARCH && inputText.trim() === "")) && "popup-page-list",
+        (activeView === FAVORITES ||
+          activeView === HISTORY ||
+          (activeView === SEARCH && inputText.trim() === "")
+        ) &&
+        "popup-page-list",
         isFullArticleOpen && "popup-page-full-article",
         isNextResultsVisible && "popup-page-next-results"
       ].filter(Boolean).join(" ")}
@@ -577,33 +639,38 @@ export default function PopupPage() {
         handleInputText={handleInputText}
         inputRef={inputRef}
       />
-      {!activeFullArticle && !isNextResultsOpen && searchHistory.length > 0 && <div
-        style={{ display: "flex", justifyContent: "flex-start", alignitems: "center", margin: "5px 10px 15px 10px", fontSize: "0.9em" }}
-      >
-        {getLocaleMessage("recentSearchTerms")}:&nbsp;&nbsp;
-        {searchHistory.slice(0, 3).map((term, index) => (
-          <span key={term}>
-            {index > 0 && <span style={{ margin: "0 0.5em" }} aria-hidden="true">•</span>}
-            <a
-              onClick={() => handleHistorySelect(term)}
-              type="button"
-              style={{ cursor: "pointer", color: "var(--highlight)" }}
-            >
-              {term}
-            </a>
-          </span>
-        ))}
-      </div>}
+      {!activeFullArticle &&
+        !isNextResultsOpen &&
+        searchHistory.length > 0 &&
+        (
+          <RecentSearch
+            searchHistory={searchHistory}
+            handleHistorySelect={handleHistorySelect}
+          />
+        )}
       <MainNavigation activeView={activeView} onChange={handleViewChange} />
+      {selectLanguage && activeView === HOME && (
+        <SelectLanguage
+          pinnedLanguages={pinnedLanguages}
+          defaultLanguages={defaultFeedLanguages}
+          languages={allWikipediaLanguages}
+          onAdd={handleAddFeedLanguage}
+          onRemove={handleRemoveFeedLanguage}
+          onClose={() => setSelectLanguage(false)}
+        />
+      )}
       <FeaturedArticle
-        active={activeView === HOME}
+        active={activeView === HOME && !selectLanguage}
         addToFavorites={handleAddFavorite}
         favorites={favorites}
+        feedLanguageOptions={feedLanguageOptions}
         fullArticles={fullArticles}
         key={feedLang}
         language={feedLang}
         onOpenArticle={handleLoadFullArticle}
         removeFromFavorites={handleRemoveFavorite}
+        setFeedLang={setFeedLang}
+        setSelectLanguage={setSelectLanguage}
       />
       {activeView === FAVORITES && (
         <FavoritesPage
@@ -625,15 +692,8 @@ export default function PopupPage() {
       )}
       {activeView === SEARCH && (
         inputText.trim() === "" ? (
-          <div className="search-empty">
-            <span className="empty-icon" aria-hidden="true">
-              <SearchIcon />
-            </span>
-            <h3>{getLocaleMessage("searchLabel")}</h3>
-            <p>{getLocaleMessage("searchEmptyMessage")}</p>
-          </div>
+          <EmptySearchCard />
         ) :
-
           (resultPages.length > 0 || isLoadingSearch) && (
             <>
               <div

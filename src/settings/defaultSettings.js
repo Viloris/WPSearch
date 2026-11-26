@@ -16,7 +16,7 @@ const { DEFAULT_LANGUAGE, SECOND_LANGUAGE, CTRL, CMD, SHIFT, ALT,
 } = CONFIG;
 const WIKIPEDIA_LANGUAGES = getWikipediaLanguages();
 
-const getDefaultLangs = () => {
+export const getDefaultLangs = () => {
     const uiLang = browser.i18n.getUILanguage().toLowerCase();
     const languageCandidates = [uiLang, uiLang.split(/[-_]/)[0]];
     const targetLang = languageCandidates.find((candidate) =>

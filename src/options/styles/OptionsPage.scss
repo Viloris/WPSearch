@@ -1,56 +1,6 @@
-.light-theme {
-  color-scheme: light;
-  --main-text: #172033;
-  --sub-text: #64748b;
-  --line: #e2e8f0;
-  --button: #cbd5e1;
-  --highlight: #2563eb;
-  --highlight-bg: #eff6ff;
-  --main-bg: #ffffff;
-  --sub-bg: #f8fafc;
-  --new: #e11d48;
-}
+@use "../../styles/theme";
 
-.dark-theme {
-  color-scheme: dark;
-  --main-text: #e2e8f0;
-  --sub-text: #94a3b8;
-  --line: #293548;
-  --button: #475569;
-  --highlight: #60a5fa;
-  --highlight-bg: #172b46;
-  --main-bg: #0f172a;
-  --sub-bg: #111c30;
-  --new: #fb7185;
-}
-
-.system-theme {
-  color-scheme: light;
-  --main-text: #172033;
-  --sub-text: #64748b;
-  --line: #e2e8f0;
-  --button: #cbd5e1;
-  --highlight: #2563eb;
-  --highlight-bg: #eff6ff;
-  --main-bg: #ffffff;
-  --sub-bg: #f8fafc;
-  --new: #e11d48;
-}
-
-@media (prefers-color-scheme: dark) {
-  .system-theme {
-    color-scheme: dark;
-    --main-text: #e2e8f0;
-    --sub-text: #94a3b8;
-    --line: #293548;
-    --button: #475569;
-    --highlight: #60a5fa;
-    --highlight-bg: #172b46;
-    --main-bg: #0f172a;
-    --sub-bg: #111c30;
-    --new: #fb7185;
-  }
-}
+@include theme.app-theme;
 
 body {
   background-color: var(--main-bg);

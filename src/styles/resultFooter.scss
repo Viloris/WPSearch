@@ -1,32 +1,20 @@
-.mediaButtons {
+:is(#root, #simple-wikipedia-search) .mediaButtons {
   display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
+  flex-flow: row wrap;
   justify-content: space-between;
   gap: 4px;
-  //gap: 10px;
-  margin-left: 0.5em;
-  margin-top: 0.5em;
-  //margin-bottom: 0.5em;
-  margin-inline-end: 5px;
-  //padding-right: 10px;
-  & > .resultFooterButton,
-  & > .copy > .resultFooterButton,
-  & > .mediaAction > .resultFooterButton,
-  & > .mediaAction > .shareOptions > .resultFooterButton,
-  #simple-wikipedia-search & > .resultFooterButton,
-  #simple-wikipedia-search & > .copy > .resultFooterButton,
-  #simple-wikipedia-search & > .mediaAction > .resultFooterButton,
-  #simple-wikipedia-search & > .mediaAction > .shareOptions > .resultFooterButton {
+  margin: 0.5em 5px 0 0.5em;
+
+  :where(.resultFooterButton) {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 4px;
     padding: 4px 8px;
-    border: none;
+    border: 0;
     border-radius: 7px;
-    color: var(--main-text, var(--simple-wikipedia-search-main-text, #172033));
-    background: var(--main-bg, var(--simple-wikipedia-search-main-bg, #ffffff));
+    color: var(--main-text);
+    background: var(--main-bg);
     font: inherit;
     cursor: pointer;
     text-decoration: none;
@@ -37,14 +25,13 @@
       transform 120ms ease;
 
     &:hover:not(:disabled) {
-      color: var(--highlight, var(--simple-wikipedia-search-highlight, #2563eb));
-      background: var(--highlight-bg, var(--simple-wikipedia-search-highlight-bg, #eff6ff));
-      //background: color-mix(in srgb, var(--highlight-bg, var(--simple-wikipedia-search-highlight-bg, #eff6ff)) 92%, black);
+      color: var(--highlight);
+      background: var(--highlight-bg);
       transform: translateY(-1px);
     }
 
     &:focus-visible {
-      outline: 2px solid var(--highlight, var(--simple-wikipedia-search-highlight, #2563eb));
+      outline: 2px solid var(--highlight);
       outline-offset: 2px;
     }
 
@@ -54,31 +41,29 @@
     }
   }
 
-  & > .resultFooterButton:first-child,
-  & > .resultFooterButton.resultFooterButton-more,
-  #simple-wikipedia-search & > .resultFooterButton:first-child,
-  #simple-wikipedia-search & > .resultFooterButton.resultFooterButton-more {
-    background: var(--highlight-bg, var(--simple-wikipedia-search-highlight-bg, #eff6ff));
+  > .resultFooterButton:first-child,
+  > .resultFooterButton.resultFooterButton-more {
+    background: var(--highlight-bg);
   }
 
-  & > .resultFooterButton--saved,
-  #simple-wikipedia-search & > .resultFooterButton--saved {
-    color: var(--highlight, var(--simple-wikipedia-search-highlight, #2563eb));
-    background: var(--highlight-bg, var(--simple-wikipedia-search-highlight-bg, #eff6ff));
+  > .resultFooterButton--saved {
+    color: var(--highlight);
+    background: var(--highlight-bg);
+
+    .resultFooterButtonIcon {
+      color: color-mix(in srgb, var(--highlight) 70%, white);
+    }
 
     &:hover:not(:disabled) {
-      color: var(--highlight, var(--simple-wikipedia-search-highlight, #2563eb));
-      background: var(--highlight-bg, var(--simple-wikipedia-search-highlight-bg, #eff6ff));
-      background: color-mix(in srgb, var(--highlight-bg, var(--simple-wikipedia-search-highlight-bg, #eff6ff)) 92%, black);
+      background: color-mix(in srgb, var(--highlight-bg) 92%, black);
     }
   }
 
-  .resultFooterButtonIcon,
-  #simple-wikipedia-search & .resultFooterButtonIcon {
+  .resultFooterButtonIcon {
     width: 16px;
     height: 16px;
     flex: 0 0 auto;
-    color: var(--highlight, var(--simple-wikipedia-search-highlight, #2563eb));
+    color: var(--highlight);
   }
 
   .mediaAction {
@@ -88,21 +73,21 @@
     position: relative;
   }
 
-  & > .resultFooterButton.resultFooterButton-more {
-    margin-top: 8px;
+  > .resultFooterButton.resultFooterButton-more {
+    margin-block-start: 8px;
   }
 
   .shareOptions {
     position: absolute;
-    top: calc(100% + 4px);
-    left: 0;
+    inset-block-start: calc(100% + 4px);
+    inset-inline-start: 0;
     z-index: 1;
     display: flex;
     flex-direction: column;
     gap: 2px;
     padding: 4px;
     border-radius: 7px;
-    background: var(--main-bg, var(--simple-wikipedia-search-main-bg, #ffffff));
+    background: var(--main-bg);
     box-shadow: 0 2px 8px rgb(0 0 0 / 16%);
   }
 }

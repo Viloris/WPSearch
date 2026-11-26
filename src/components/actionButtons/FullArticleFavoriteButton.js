@@ -8,6 +8,7 @@ export function FullArticleFavoriteButton({ handleToggleFavorite, isSaved, disab
     return (
         <button
             type="button"
+            className={isSaved ? "articleReaderFavoriteButton--saved" : undefined}
             onClick={handleToggleFavorite}
             disabled={disabled}
             aria-label={addToFavoritesLabel}

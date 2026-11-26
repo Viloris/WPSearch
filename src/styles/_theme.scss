@@ -1,0 +1,102 @@
+$light-theme: (
+  "main-text": #172033,
+  "sub-text": #64748b,
+  "line": #e2e8f0,
+  "button": #cbd5e1,
+  "highlight": #2563eb,
+  "highlight-bg": #eff6ff,
+  "main-bg": #ffffff,
+  "sub-bg": #f8fafc,
+  "panel-bg": #f8fafc,
+  "confirm": #e11d48,
+  "error": #dc2626,
+  "warn": #d97706,
+  "success": #15803d,
+  "info": #2563eb,
+  "new": #e11d48
+);
+
+$dark-theme: (
+  "main-text": #e2e8f0,
+  "sub-text": #94a3b8,
+  "line": #293548,
+  "button": #475569,
+  "highlight": #60a5fa,
+  "highlight-bg": #172b46,
+  "main-bg": #0f172a,
+  "sub-bg": #111c30,
+  "panel-bg": #111c30,
+  "confirm": #fb7185,
+  "error": #f87171,
+  "warn": #fbbf24,
+  "success": #4ade80,
+  "info": #60a5fa,
+  "new": #fb7185
+);
+
+@function tokens-for($theme) {
+  @if $theme == dark {
+    @return $dark-theme;
+  }
+
+  @return $light-theme;
+}
+
+@mixin variables($theme, $prefix: null) {
+  @each $name, $value in tokens-for($theme) {
+    --#{$prefix}#{$name}: #{$value};
+  }
+}
+
+@mixin extension-variables($theme) {
+  @include variables($theme);
+  color-scheme: light;
+
+  @if $theme == dark {
+    color-scheme: dark;
+  }
+}
+
+@mixin app-theme() {
+  .light-theme {
+    @include extension-variables(light);
+  }
+
+  .dark-theme {
+    @include extension-variables(dark);
+  }
+
+  .system-theme {
+    @include extension-variables(light);
+
+    @media (prefers-color-scheme: dark) {
+      @include extension-variables(dark);
+    }
+  }
+}
+
+@mixin content-variables($theme) {
+  @include variables($theme, "simple-wikipedia-search-");
+
+  @each $name, $value in tokens-for($theme) {
+    --#{$name}: #{$value};
+  }
+}
+
+@mixin content-theme() {
+  .simple-wikipedia-search-light-theme {
+    @include content-variables(light);
+  }
+
+  .simple-wikipedia-search-dark-theme {
+    @include content-variables(dark);
+  }
+
+  .simple-wikipedia-search-system-theme {
+    @include content-variables(light);
+
+    @media (prefers-color-scheme: dark) {
+      @include content-variables(dark);
+    }
+  }
+}

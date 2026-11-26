@@ -3,34 +3,48 @@
   color: var(--main-text);
 
   h1 {
-    margin: 0;
+    margin: 0 10px 0 0;
     margin-bottom: 10px;
     margin-top: 5px;
     font-size: 18px;
     font-weight: 400;
-    justify-content: flex-start;
+    justify-content: space-between;
     align-items: center;
     display: flex;
     gap: 6px;
   }
 
+  .featuredArticleTitle {
+    color: var(--main-text);
+    font-size: 20px;
+    font-weight: 600;
+    justify-content: flex-start;
+    gap: 8px;
+  }
+
+  .featuredArticleTitle,
+  .featuredArticleSectionTitle,
+  .featuredArticleSupplement > h3 {
+    &::before {
+      width: 4px;
+      min-height: 1em;
+      align-self: stretch;
+      border-radius: 999px;
+      background: var(--button);
+      content: "";
+    }
+  }
+
   .featuredArticleSettings {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 28px;
+    width: 60px;
     height: 28px;
-    padding: 4px;
-    border: 0;
+    padding: 4px 2px;
+    text-align-last: center;
+    border: 1px solid var(--line);
     border-radius: 6px;
     background: transparent;
     color: var(--sub-text);
     cursor: pointer;
-
-    svg {
-      width: 18px;
-      height: 18px;
-    }
 
     &:hover,
     &:focus-visible {
@@ -52,7 +66,7 @@
     padding: 10px;
     border: 1px solid var(--line);
     border-radius: 10px;
-    background: var(--sub-bg, var(--main-bg));
+    background: var(--main-bg);
     line-height: 1.45;
 
     .mediaButtons {
@@ -94,15 +108,6 @@
     font-size: 14px;
     font-weight: 600;
     line-height: 1.35;
-
-    &::before {
-      width: 4px;
-      min-height: 1em;
-      align-self: stretch;
-      border-radius: 999px;
-      background: var(--button);
-      content: "";
-    }
 
     &::after {
       flex: 1;
@@ -172,15 +177,6 @@
       font-weight: 600;
       line-height: 1.35;
 
-      &::before {
-        width: 4px;
-        min-height: 1em;
-        align-self: stretch;
-        border-radius: 999px;
-        background: var(--button);
-        content: "";
-      }
-
       &::after {
         flex: 1;
         height: 1px;
@@ -195,7 +191,7 @@
     padding: 10px;
     border: 1px solid var(--line);
     border-radius: 10px;
-    background: var(--sub-bg, var(--main-bg));
+    background: var(--main-bg);
 
     a {
       color: var(--highlight);
@@ -225,7 +221,7 @@
     padding: 10px 10px 10px 30px;
     border: 1px solid var(--line);
     border-radius: 10px;
-    background: var(--sub-bg, var(--main-bg));
+    background: var(--main-bg);
 
     li + li {
       margin-top: 8px;
@@ -247,7 +243,7 @@
     list-style: none;
     border: 1px solid var(--line);
     border-radius: 10px;
-    background: var(--sub-bg, var(--main-bg));
+    background: var(--main-bg);
 
     > li + li {
       margin-top: 10px;
