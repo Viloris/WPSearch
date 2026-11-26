@@ -150,6 +150,29 @@ Babel transforms JavaScript/JSX, Sass compiles SCSS, and HTML and CSS are emitte
 as part of the build. `npm run build` is the build script; no additional manual
 code generation is required. Signing, if needed, is a separate store step.
 
+### Reviewing `innerHTML` warnings
+
+The production bundles for content, options, and popup include React DOM.
+The reported `innerHTML` assignments near the beginning of each bundle are
+inside React DOM's generic HTML-setting implementation, rather than separate
+assignments in each entry point. Their positions can change between builds.
+The warning identifies an HTML sink; it does not by itself establish whether
+the value reaching that sink is safe.
+
+The application's `dangerouslySetInnerHTML` call sites pass their Wikipedia
+HTML through [`sanitizeExtractHtml`](src/common/htmlUtils.js). It reconstructs
+an allowlisted element tree, drops active elements and event attributes, and
+restricts retained links and images to the configured HTTPS hosts. The full
+article views also disable reference links. Changes to these call sites or the
+sanitizer need security review; React does not sanitize HTML itself.
+
+The sanitizer parses the input with `DOMParser` before filtering it. Such a
+document is inert for scripts and event handlers, but parsing can still cause
+resource downloads; see the
+[DOMParser documentation](https://developer.mozilla.org/en-US/docs/Web/API/DOMParser/parseFromString#description).
+The image-host restriction describes the reconstructed output, not a guarantee
+that parsing untrusted input cannot initiate a request.
+
 ## 🤝 Contributing
 
 Contributions are welcome! Please follow these steps:
