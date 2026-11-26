@@ -53,6 +53,15 @@
     "recentSearchTerms": {
         "message": "Recientes"
     },
+    "selectLanguage": {
+        "message": "Gestionar idiomas"
+    },
+    "selectFeedSource": {
+        "message": "Configurar el feed de Wikipedia"
+    },
+    "closeSelectLanguageLabel": {
+        "message": "Cerrar la selección de idioma"
+    },
     "readFullArticleLabel": {
         "message": "Leer el artículo completo"
     },

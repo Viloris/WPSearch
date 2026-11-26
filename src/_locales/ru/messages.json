@@ -53,6 +53,15 @@
     "recentSearchTerms": {
         "message": "Недавние"
     },
+    "selectLanguage": {
+        "message": "Управление языками"
+    },
+    "selectFeedSource": {
+        "message": "Настроить ленту Википедии"
+    },
+    "closeSelectLanguageLabel": {
+        "message": "Закрыть выбор языка"
+    },
     "readFullArticleLabel": {
         "message": "Читать статью полностью"
     },

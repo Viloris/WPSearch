@@ -53,6 +53,15 @@
     "recentSearchTerms": {
         "message": "最近の検索"
     },
+    "selectLanguage": {
+        "message": "言語を管理"
+    },
+    "selectFeedSource": {
+        "message": "Wikipediaフィードを設定"
+    },
+    "closeSelectLanguageLabel": {
+        "message": "言語選択を閉じる"
+    },
     "readFullArticleLabel": {
         "message": "記事全文を読む"
     },

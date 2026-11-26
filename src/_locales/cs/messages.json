@@ -53,6 +53,15 @@
     "recentSearchTerms": {
         "message": "Nedávné"
     },
+    "selectLanguage": {
+        "message": "Spravovat jazyky"
+    },
+    "selectFeedSource": {
+        "message": "Nastavit feed Wikipedie"
+    },
+    "closeSelectLanguageLabel": {
+        "message": "Zavřít výběr jazyka"
+    },
     "readFullArticleLabel": {
         "message": "Přečíst celý článek"
     },

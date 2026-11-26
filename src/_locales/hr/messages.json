@@ -53,6 +53,15 @@
     "recentSearchTerms": {
         "message": "Nedavno"
     },
+    "selectLanguage": {
+        "message": "Upravljaj jezicima"
+    },
+    "selectFeedSource": {
+        "message": "Postavi Wikipedijin feed"
+    },
+    "closeSelectLanguageLabel": {
+        "message": "Zatvori odabir jezika"
+    },
     "readFullArticleLabel": {
         "message": "Pročitaj cijeli članak"
     },
