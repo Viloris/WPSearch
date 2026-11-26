@@ -141,6 +141,7 @@ test("the language list saves added languages and restores them in the dropdown"
     const noop = () => null;
     const stored = {};
     const errors = [];
+    const savedSettings = [];
     let saveError = false;
     const storage = {
         getItem: (key) => stored[key] ?? null,
@@ -177,6 +178,9 @@ test("the language list saves added languages and restores them in the dropdown"
         },
         "../../settings/defaultSettings": {
             getDefaultLangs: () => ({ targetLang: "en", secondTargetLang: "hu" })
+        },
+        "src/settings/settings": {
+            setSettings: async (id, value) => { savedSettings.push([id, value]); }
         },
         "../useDebouncedValue": { useDebouncedValue: () => null },
         "./FeaturedArticle": { __esModule: true, default: noop }
@@ -239,6 +243,11 @@ test("the language list saves added languages and restores them in the dropdown"
         return panelRows(children);
     };
     const press = (rows, text) => rows.find((row) => row.text === text).button.props.onClick();
+
+    children = render();
+    feed = children.find((child) => child.type === noop && child.props.setSelectLanguage);
+    feed.props.setFeedLang("en");
+    assert.deepEqual(savedSettings.at(-1), ["feedLang", "en"]);
 
     let rows = openList();
     const listIndex = children.findIndex((child) => isPanel(child));
