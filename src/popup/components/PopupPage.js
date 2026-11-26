@@ -145,7 +145,7 @@ const popupWidth = "348px";
 export default function PopupPage() {
   const [storedPopupViewState] = useState(getStoredPopupViewState);
   const [targetLang, setTargetLang] = useState("");
-  const [feedLang, setFeedLang] = useState("");
+  const [feedLang, setFeedLangState] = useState("");
   const [inputText, setInputText] = useState(storedPopupViewState?.inputText || "");
   const [tabInfo, setTabInfo] = useState({
     isConnected: true,
@@ -224,6 +224,13 @@ export default function PopupPage() {
   }
   const defaultFeedLanguages = [...new Set(getDefaultWikipedias())];
   const pinnedLanguages = [...new Set([...defaultFeedLanguages, ...feedLanguageOptions])];
+
+  const setFeedLang = (language) => {
+    setFeedLangState(language);
+    setSettings("feedLang", language).catch((error) => {
+      log.error(logDir, "Failed to save feed language", error);
+    });
+  };
 
   useEffect(() => {
     localStorage.setItem("fullArticleHistory", JSON.stringify(fullArticleHistory));
@@ -565,7 +572,7 @@ export default function PopupPage() {
       await getFavorites(() => mounted, setFavorites);
 
       setTargetLang(getTargetLang());
-      setFeedLang(getSettings("feedLang"));
+      setFeedLangState(getSettings("feedLang"));
       setHideInformationLabel(!!getSettings("hidePopupInformationLabel"));
 
       try {
