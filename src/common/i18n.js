@@ -55,3 +55,25 @@ export function getSecondLangText() {
 export function getUILanguage() {
     return browser.i18n.getUILanguage();
 }
+
+/**
+ *
+ * @description get the base UI language code of the browser
+ * @returns {string} the base UI language code of the browser
+ */
+export function getBaseUILanguage() {
+    return getUILanguage().split("-")[0];
+}
+
+/**
+ *
+ * @description fetch the default languages including the base UI language, target language, and second target language
+ * @returns {Array<string>} an array of default language codes including the base UI language, target language, and second target language
+ */
+export function fetchDefaultLanguages() {
+    return [
+        getUILanguage().split("-")[0],
+        getTargetLang(),
+        getSecondTargetLang()
+    ];
+}
