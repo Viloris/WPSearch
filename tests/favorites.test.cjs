@@ -112,8 +112,8 @@ test("result and full article buttons remove the matching saved entry", () => {
         "../../../common/favorites": { findFavorite }
     }).ResultFooter;
     const resultButton = loadComponent("components/actionButtons/AddToFavoritesButton.js", {
-        "../../icons/bookmark-filled.svg": stub,
-        "../../icons/bookmark-blank.svg": stub,
+        "../../icons/full-article-bookmark-filled.svg": stub,
+        "../../icons/full-article-bookmark-blank.svg": stub,
         "../../common/i18n": { getLocaleMessage: stub }
     }).default;
     const articleHeader = loadComponent("popup/components/fullArticleView/ArticleHeader.js", {
@@ -153,6 +153,39 @@ test("result and full article buttons remove the matching saved entry", () => {
     assert.equal(favoriteButton.props.isSaved, true);
     favoriteButton.props.handleToggleFavorite();
     assert.deepEqual(removed, ["Full article text", "Short extract"]);
+});
+
+test("result favorite buttons render outlined and filled vector stars", async () => {
+    const React = require("react");
+    const { renderToStaticMarkup } = require("react-dom/server");
+    const { transform } = require("@svgr/core");
+    const icons = {};
+    for (const state of ["blank", "filled"]) {
+        const file = `../../icons/full-article-bookmark-${state}.svg`;
+        const filePath = path.join(__dirname, `../src/icons/full-article-bookmark-${state}.svg`);
+        const svg = readFileSync(filePath, "utf8");
+        const jsx = await transform(svg, { plugins: ["@svgr/plugin-svgo", "@svgr/plugin-jsx"] }, { filePath });
+        const code = babel.transformSync(jsx, {
+            presets: [
+                ["@babel/preset-env", { targets: { node: "current" } }],
+                "@babel/preset-react"
+            ]
+        }).code;
+        const exports = {};
+        vm.runInNewContext(code, { exports, require: () => React });
+        icons[file] = { __esModule: true, default: exports.default };
+    }
+    const button = loadComponent("components/actionButtons/AddToFavoritesButton.js", {
+        ...icons,
+        "../../common/i18n": { getLocaleMessage: (key) => key }
+    }).default;
+    const markup = (savedFavorite) => renderToStaticMarkup(React.createElement(button, { savedFavorite }));
+    const blank = markup(null);
+    const filled = markup({ summary: "Saved" });
+    assert.match(blank, /<path[^>]*stroke="currentColor"/);
+    assert.doesNotMatch(blank, /<path[^>]*fill="currentColor"/);
+    assert.match(filled, /<path[^>]*fill="currentColor"/);
+    assert.doesNotMatch(blank + filled, /<mask|<image/);
 });
 
 test("observes external changes without restoring an outdated initial snapshot", async () => {
