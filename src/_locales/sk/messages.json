@@ -68,6 +68,21 @@
     "feedLabel": {
         "message": "Prehľad"
     },
+    "feedLayoutLabel": {
+        "message": "Rozloženie prehľadu"
+    },
+    "feedLayoutCaptionLabel": {
+        "message": "Vyberte, ktoré sekcie sa majú zobrazovať v prehľade."
+    },
+    "feedLayoutSettingsLabel": {
+        "message": "Nastavenia rozloženia prehľadu"
+    },
+    "feedLayoutSettingsDescription": {
+        "message": "Vyberte, ktoré sekcie sa majú zobrazovať v prehľade."
+    },
+    "closeFeedLayoutSettingsLabel": {
+        "message": "Zavrieť nastavenia rozloženia prehľadu"
+    },
     "feedLoadingLabel": {
         "message": "Načítava sa prehľad..."
     },
@@ -100,6 +115,9 @@
     },
     "dailyTrendingArticleLabel": {
         "message": "Trendujúci článok"
+    },
+    "recommendedArticleLabel": {
+        "message": "Odporúčaný článok"
     },
     "dailyTrendingArticleError": {
         "message": "Populárny článok sa nepodarilo načítať."
@@ -216,13 +234,13 @@
         "message": "Vyberte predvolený cieľový jazyk."
     },
     "feedLangLabel": {
-        "message": "Prehľad Wikipédie"
+        "message": "Zdroj Wikipédie pre prehľad"
     },
     "feedLangSettingLabel": {
-        "message": "Nastavenia prehľadu Wikipédie"
+        "message": "Nastavenia zdroja prehľadu"
     },
     "feedLangCaptionLabel": {
-        "message": "Vyberte predvolenú Wikipédiu pre prehľad."
+        "message": "Vyberte jazykovú verziu Wikipédie, ktorá bude zdrojom obsahu prehľadu."
     },
     "webPageLabel": {
         "message": "Webová stránka"

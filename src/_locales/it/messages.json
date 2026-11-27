@@ -68,6 +68,21 @@
     "feedLabel": {
         "message": "Feed"
     },
+    "feedLayoutLabel": {
+        "message": "Layout del feed"
+    },
+    "feedLayoutCaptionLabel": {
+        "message": "Scegli quali sezioni mostrare nel feed."
+    },
+    "feedLayoutSettingsLabel": {
+        "message": "Impostazioni del layout del feed"
+    },
+    "feedLayoutSettingsDescription": {
+        "message": "Scegli quali sezioni mostrare nel feed."
+    },
+    "closeFeedLayoutSettingsLabel": {
+        "message": "Chiudi le impostazioni del layout del feed"
+    },
     "feedLoadingLabel": {
         "message": "Caricamento del feed..."
     },
@@ -100,6 +115,9 @@
     },
     "dailyTrendingArticleLabel": {
         "message": "Articolo di tendenza"
+    },
+    "recommendedArticleLabel": {
+        "message": "Articolo consigliato"
     },
     "dailyTrendingArticleError": {
         "message": "Impossibile caricare l'articolo di tendenza."
@@ -216,13 +234,13 @@
         "message": "Seleziona la lingua di destinazione predefinita."
     },
     "feedLangLabel": {
-        "message": "Feed di Wikipedia"
+        "message": "Fonte di Wikipedia per il feed"
     },
     "feedLangSettingLabel": {
-        "message": "Impostazioni del feed di Wikipedia"
+        "message": "Impostazioni della fonte del feed"
     },
     "feedLangCaptionLabel": {
-        "message": "Seleziona la Wikipedia predefinita per il feed."
+        "message": "Scegli quale edizione linguistica di Wikipedia usare come fonte per il feed."
     },
     "webPageLabel": {
         "message": "Pagina web"

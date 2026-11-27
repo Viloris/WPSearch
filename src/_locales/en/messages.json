@@ -68,6 +68,21 @@
     "feedLabel": {
         "message": "Feed"
     },
+    "feedLayoutLabel": {
+        "message": "Feed layout"
+    },
+    "feedLayoutCaptionLabel": {
+        "message": "Choose which sections appear in your feed."
+    },
+    "feedLayoutSettingsLabel": {
+        "message": "Feed layout settings"
+    },
+    "feedLayoutSettingsDescription": {
+        "message": "Choose which sections appear in your feed."
+    },
+    "closeFeedLayoutSettingsLabel": {
+        "message": "Close feed layout settings"
+    },
     "feedLoadingLabel": {
         "message": "Feed loading..."
     },
@@ -100,6 +115,9 @@
     },
     "dailyTrendingArticleLabel": {
         "message": "Trending article"
+    },
+    "recommendedArticleLabel": {
+        "message": "Recommended article"
     },
     "dailyTrendingArticleError": {
         "message": "The trending article could not be loaded."
@@ -216,13 +234,13 @@
         "message": "Select the default target language."
     },
     "feedLangLabel": {
-        "message": "Wikipedia Feed"
+        "message": "Wikipedia feed source"
     },
     "feedLangSettingLabel": {
-        "message": "Wikipedia feed settings"
+        "message": "Feed source settings"
     },
     "feedLangCaptionLabel": {
-        "message": "Select the default Wikipedia for the feed."
+        "message": "Choose which language edition of Wikipedia to use as the source for your feed."
     },
     "webPageLabel": {
         "message": "Web page"

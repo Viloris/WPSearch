@@ -68,6 +68,21 @@
     "feedLabel": {
         "message": "Sažetak"
     },
+    "feedLayoutLabel": {
+        "message": "Izgled sažetka"
+    },
+    "feedLayoutCaptionLabel": {
+        "message": "Odaberite koje će se sekcije prikazivati u sažetku."
+    },
+    "feedLayoutSettingsLabel": {
+        "message": "Postavke izgleda sažetka"
+    },
+    "feedLayoutSettingsDescription": {
+        "message": "Odaberite koje će se sekcije prikazivati u sažetku."
+    },
+    "closeFeedLayoutSettingsLabel": {
+        "message": "Zatvori postavke izgleda sažetka"
+    },
     "feedLoadingLabel": {
         "message": "Učitavanje sažetka..."
     },
@@ -100,6 +115,9 @@
     },
     "dailyTrendingArticleLabel": {
         "message": "Popularni članak"
+    },
+    "recommendedArticleLabel": {
+        "message": "Preporučeni članak"
     },
     "dailyTrendingArticleError": {
         "message": "Popularni članak nije moguće učitati."
@@ -216,13 +234,13 @@
         "message": "Odaberite zadani ciljni jezik."
     },
     "feedLangLabel": {
-        "message": "Sažetak Wikipedije"
+        "message": "Izvor Wikipedije za sažetak"
     },
     "feedLangSettingLabel": {
-        "message": "Postavke sažetka Wikipedije"
+        "message": "Postavke izvora sažetka"
     },
     "feedLangCaptionLabel": {
-        "message": "Odaberite zadanu Wikipediju za sažetak."
+        "message": "Odaberite jezično izdanje Wikipedije koje će biti izvor sadržaja sažetka."
     },
     "webPageLabel": {
         "message": "Web-stranica"

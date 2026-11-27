@@ -68,6 +68,21 @@
     "feedLabel": {
         "message": "Kanał"
     },
+    "feedLayoutLabel": {
+        "message": "Układ kanału"
+    },
+    "feedLayoutCaptionLabel": {
+        "message": "Wybierz, które sekcje mają być widoczne w kanale."
+    },
+    "feedLayoutSettingsLabel": {
+        "message": "Ustawienia układu kanału"
+    },
+    "feedLayoutSettingsDescription": {
+        "message": "Wybierz, które sekcje mają być widoczne w kanale."
+    },
+    "closeFeedLayoutSettingsLabel": {
+        "message": "Zamknij ustawienia układu kanału"
+    },
     "feedLoadingLabel": {
         "message": "Wczytywanie kanału..."
     },
@@ -100,6 +115,9 @@
     },
     "dailyTrendingArticleLabel": {
         "message": "Popularny artykuł"
+    },
+    "recommendedArticleLabel": {
+        "message": "Polecany artykuł"
     },
     "dailyTrendingArticleError": {
         "message": "Nie udało się wczytać popularnego artykułu."
@@ -216,13 +234,13 @@
         "message": "Wybierz domyślny język docelowy."
     },
     "feedLangLabel": {
-        "message": "Kanał Wikipedii"
+        "message": "Źródło Wikipedii dla kanału"
     },
     "feedLangSettingLabel": {
-        "message": "Ustawienia kanału Wikipedii"
+        "message": "Ustawienia źródła kanału"
     },
     "feedLangCaptionLabel": {
-        "message": "Wybierz domyślną Wikipedię dla kanału."
+        "message": "Wybierz wersję językową Wikipedii, która będzie źródłem treści kanału."
     },
     "webPageLabel": {
         "message": "Strona internetowa"

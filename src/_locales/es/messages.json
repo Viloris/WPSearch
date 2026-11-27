@@ -68,6 +68,21 @@
     "feedLabel": {
         "message": "Novedades"
     },
+    "feedLayoutLabel": {
+        "message": "Diseño de novedades"
+    },
+    "feedLayoutCaptionLabel": {
+        "message": "Elige qué secciones aparecen en las novedades."
+    },
+    "feedLayoutSettingsLabel": {
+        "message": "Configuración del diseño del feed"
+    },
+    "feedLayoutSettingsDescription": {
+        "message": "Elige qué secciones aparecen en las novedades."
+    },
+    "closeFeedLayoutSettingsLabel": {
+        "message": "Cerrar la configuración del diseño de novedades"
+    },
     "feedLoadingLabel": {
         "message": "Cargando novedades..."
     },
@@ -100,6 +115,9 @@
     },
     "dailyTrendingArticleLabel": {
         "message": "Artículo popular"
+    },
+    "recommendedArticleLabel": {
+        "message": "Artículo recomendado"
     },
     "dailyTrendingArticleError": {
         "message": "No se ha podido cargar el artículo popular."
@@ -216,13 +234,13 @@
         "message": "Selecciona el idioma de destino predeterminado."
     },
     "feedLangLabel": {
-        "message": "Feed de Wikipedia"
+        "message": "Fuente de Wikipedia para el feed"
     },
     "feedLangSettingLabel": {
-        "message": "Configuración del feed de Wikipedia"
+        "message": "Configuración de la fuente del feed"
     },
     "feedLangCaptionLabel": {
-        "message": "Selecciona la Wikipedia predeterminada para el feed."
+        "message": "Elige qué edición lingüística de Wikipedia será la fuente del contenido del feed."
     },
     "webPageLabel": {
         "message": "Página web"

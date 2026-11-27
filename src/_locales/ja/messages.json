@@ -68,6 +68,21 @@
     "feedLabel": {
         "message": "フィード"
     },
+    "feedLayoutLabel": {
+        "message": "フィードのレイアウト"
+    },
+    "feedLayoutCaptionLabel": {
+        "message": "フィードに表示するセクションを選択してください。"
+    },
+    "feedLayoutSettingsLabel": {
+        "message": "フィードレイアウトの設定"
+    },
+    "feedLayoutSettingsDescription": {
+        "message": "フィードに表示するセクションを選択してください。"
+    },
+    "closeFeedLayoutSettingsLabel": {
+        "message": "フィードのレイアウト設定を閉じる"
+    },
     "feedLoadingLabel": {
         "message": "フィードを読み込み中..."
     },
@@ -100,6 +115,9 @@
     },
     "dailyTrendingArticleLabel": {
         "message": "話題の記事"
+    },
+    "recommendedArticleLabel": {
+        "message": "おすすめの記事"
     },
     "dailyTrendingArticleError": {
         "message": "話題の記事を読み込めませんでした。"
@@ -216,13 +234,13 @@
         "message": "デフォルトの検索対象言語を選択してください。"
     },
     "feedLangLabel": {
-        "message": "ウィキペディアのフィード"
+        "message": "フィードのWikipediaソース"
     },
     "feedLangSettingLabel": {
-        "message": "ウィキペディアのフィード設定"
+        "message": "フィードソースの設定"
     },
     "feedLangCaptionLabel": {
-        "message": "フィードに使用するデフォルトのウィキペディアを選択してください。"
+        "message": "フィードのコンテンツソースとして使用するWikipediaの言語版を選択してください。"
     },
     "webPageLabel": {
         "message": "ウェブページ"

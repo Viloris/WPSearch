@@ -68,6 +68,21 @@
     "feedLabel": {
         "message": "Feed"
     },
+    "feedLayoutLabel": {
+        "message": "Feedindeling"
+    },
+    "feedLayoutCaptionLabel": {
+        "message": "Kies welke onderdelen in je feed worden weergegeven."
+    },
+    "feedLayoutSettingsLabel": {
+        "message": "Instellingen voor de feedindeling"
+    },
+    "feedLayoutSettingsDescription": {
+        "message": "Kies welke onderdelen in je feed worden weergegeven."
+    },
+    "closeFeedLayoutSettingsLabel": {
+        "message": "Feedindelingsinstellingen sluiten"
+    },
     "feedLoadingLabel": {
         "message": "Feed laden..."
     },
@@ -100,6 +115,9 @@
     },
     "dailyTrendingArticleLabel": {
         "message": "Populair artikel"
+    },
+    "recommendedArticleLabel": {
+        "message": "Aanbevolen artikel"
     },
     "dailyTrendingArticleError": {
         "message": "Het populaire artikel kon niet worden geladen."
@@ -216,13 +234,13 @@
         "message": "Selecteer de standaarddoeltaal."
     },
     "feedLangLabel": {
-        "message": "Wikipedia-feed"
+        "message": "Wikipedia-bron voor de feed"
     },
     "feedLangSettingLabel": {
-        "message": "Instellingen voor de Wikipedia-feed"
+        "message": "Feedbroninstellingen"
     },
     "feedLangCaptionLabel": {
-        "message": "Selecteer de standaard-Wikipedia voor de feed."
+        "message": "Kies welke taalversie van Wikipedia als bron voor de inhoud van je feed dient."
     },
     "webPageLabel": {
         "message": "Webpagina"

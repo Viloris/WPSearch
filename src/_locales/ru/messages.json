@@ -68,6 +68,21 @@
     "feedLabel": {
         "message": "Лента"
     },
+    "feedLayoutLabel": {
+        "message": "Настройка ленты"
+    },
+    "feedLayoutCaptionLabel": {
+        "message": "Выберите, какие разделы будут отображаться в ленте."
+    },
+    "feedLayoutSettingsLabel": {
+        "message": "Настройки макета ленты"
+    },
+    "feedLayoutSettingsDescription": {
+        "message": "Выберите, какие разделы будут отображаться в ленте."
+    },
+    "closeFeedLayoutSettingsLabel": {
+        "message": "Закрыть настройки ленты"
+    },
     "feedLoadingLabel": {
         "message": "Загрузка ленты..."
     },
@@ -100,6 +115,9 @@
     },
     "dailyTrendingArticleLabel": {
         "message": "Популярная статья"
+    },
+    "recommendedArticleLabel": {
+        "message": "Рекомендуемая статья"
     },
     "dailyTrendingArticleError": {
         "message": "Не удалось загрузить популярную статью."
@@ -216,13 +234,13 @@
         "message": "Выберите целевой язык по умолчанию."
     },
     "feedLangLabel": {
-        "message": "Лента Википедии"
+        "message": "Источник Википедии для ленты"
     },
     "feedLangSettingLabel": {
-        "message": "Настройки ленты Википедии"
+        "message": "Настройки источника ленты"
     },
     "feedLangCaptionLabel": {
-        "message": "Выберите Википедию, используемую в ленте по умолчанию."
+        "message": "Выберите языковой раздел Википедии, который будет источником содержимого ленты."
     },
     "webPageLabel": {
         "message": "Веб-страница"

@@ -68,6 +68,21 @@
     "feedLabel": {
         "message": "Feed"
     },
+    "feedLayoutLabel": {
+        "message": "Feed elrendezése"
+    },
+    "feedLayoutCaptionLabel": {
+        "message": "Válaszd ki, mely szakaszok jelenjenek meg a feedben."
+    },
+    "feedLayoutSettingsLabel": {
+        "message": "Feedelrendezés beállításai"
+    },
+    "feedLayoutSettingsDescription": {
+        "message": "Válaszd ki, mely szakaszok jelenjenek meg a feedben."
+    },
+    "closeFeedLayoutSettingsLabel": {
+        "message": "Feed elrendezésének bezárása"
+    },
     "feedLoadingLabel": {
         "message": "Feed betöltése..."
     },
@@ -100,6 +115,9 @@
     },
     "dailyTrendingArticleLabel": {
         "message": "Felkapott cikk"
+    },
+    "recommendedArticleLabel": {
+        "message": "Ajánlott cikk"
     },
     "dailyTrendingArticleError": {
         "message": "A felkapott cikk nem tölthető be."
@@ -216,13 +234,13 @@
         "message": "Válassza ki az alapértelmezett wikipédiát a kereséshez."
     },
     "feedLangLabel": {
-        "message": "Wikipédia Feed"
+        "message": "A feed Wikipédia-forrása"
     },
     "feedLangSettingLabel": {
-        "message": "A Wikipédia feed beállítása"
+        "message": "Feedforrás beállításai"
     },
     "feedLangCaptionLabel": {
-        "message": "Válassza ki az alapértelmezett wikipédiát a feedhez."
+        "message": "Válaszd ki, melyik nyelvű Wikipédia tartalma jelenjen meg a feedben."
     },
     "webPageLabel": {
         "message": "Honlap"

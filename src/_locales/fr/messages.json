@@ -68,6 +68,21 @@
     "feedLabel": {
         "message": "Feed"
     },
+    "feedLayoutLabel": {
+        "message": "Disposition du feed"
+    },
+    "feedLayoutCaptionLabel": {
+        "message": "Choisissez les sections à afficher dans votre feed."
+    },
+    "feedLayoutSettingsLabel": {
+        "message": "Paramètres de disposition du feed"
+    },
+    "feedLayoutSettingsDescription": {
+        "message": "Choisissez les sections à afficher dans votre feed."
+    },
+    "closeFeedLayoutSettingsLabel": {
+        "message": "Fermer les paramètres de disposition du feed"
+    },
     "feedLoadingLabel": {
         "message": "Chargement du Feed..."
     },
@@ -100,6 +115,9 @@
     },
     "dailyTrendingArticleLabel": {
         "message": "Article tendance"
+    },
+    "recommendedArticleLabel": {
+        "message": "Article recommandé"
     },
     "dailyTrendingArticleError": {
         "message": "Impossible de charger l’article tendance."
@@ -216,13 +234,13 @@
         "message": "Sélectionnez la langue cible par défaut."
     },
     "feedLangLabel": {
-        "message": "Fil Wikipédia"
+        "message": "Source Wikipédia du flux"
     },
     "feedLangSettingLabel": {
-        "message": "Paramètres du fil Wikipédia"
+        "message": "Paramètres de la source du feed"
     },
     "feedLangCaptionLabel": {
-        "message": "Sélectionnez le Wikipédia par défaut pour le fil."
+        "message": "Choisissez l’édition linguistique de Wikipédia qui fournira le contenu de votre flux."
     },
     "webPageLabel": {
         "message": "Page web"
