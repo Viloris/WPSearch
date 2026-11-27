@@ -1,16 +1,18 @@
 import React from "react";
-import { getLocaleMessage } from "../../../common/i18n";
+import { fetchDefaultLanguages, getLocaleMessage } from "../../../common/i18n";
 import { getWikipediaLanguageCode, getWikipediaName } from "../../../common/urlUtils";
 import { getFeedSectionLanguage, getFeedSectionMessage } from "./feedSectionMessages";
-import { getDefaultLangs } from "../../../settings/defaultSettings";
+import SettingsIcon from "../../icons/settings-solar.svg";
 
-export function ArticleHeader({ language, feedLanguageOptions = [], setFeedLang, setSelectLanguage }) {
+export function ArticleHeader({ language, feedLanguageOptions = [], setFeedLang, setSelectLanguage, onOpenFeedLayout }) {
     const feedLangSettingLabel = getLocaleMessage("feedLangSettingLabel");
-    const langs = getDefaultLangs();
+    const feedLayoutSettingsLabel = getLocaleMessage("feedLayoutSettingsLabel");
+    const defaultLangs = [...new Set([...fetchDefaultLanguages(), language])];
+
     const savedLanguageCodes = feedLanguageOptions.map(
         (option) => getWikipediaLanguageCode(option) || option
     );
-    const options = [...new Set([...Object.values(langs), ...savedLanguageCodes, language])];
+    const options = [...new Set([...Object.values(defaultLangs), ...savedLanguageCodes])];
 
     return (
         <>
@@ -19,6 +21,15 @@ export function ArticleHeader({ language, feedLanguageOptions = [], setFeedLang,
             </h1>
             <h1>
                 {getWikipediaName(language)}
+                <button
+                    type="button"
+                    className="featuredArticleSettingsButton"
+                    title={feedLayoutSettingsLabel}
+                    aria-label={feedLayoutSettingsLabel}
+                    onClick={onOpenFeedLayout}
+                >
+                    <SettingsIcon aria-hidden="true" />
+                </button>
                 <select
                     className="featuredArticleSettings"
                     title={feedLangSettingLabel}

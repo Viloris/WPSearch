@@ -29,7 +29,9 @@ export default function FeaturedArticle({
   fullArticles,
   feedLanguageOptions,
   setFeedLang,
-  setSelectLanguage
+  setSelectLanguage,
+  onOpenFeedLayout,
+  feedSettings
 }) {
   const [article, setArticle] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
@@ -136,17 +138,16 @@ export default function FeaturedArticle({
     );
   }
 
-  if (!active) return null;
-
   const sectionLanguage = getFeedSectionLanguage(language);
   return (
-    <section className="featuredArticle">
+    <section className="featuredArticle" hidden={!active}>
       {language && (
         <ArticleHeader
           language={language}
           feedLanguageOptions={feedLanguageOptions}
           setFeedLang={setFeedLang}
           setSelectLanguage={setSelectLanguage}
+          onOpenFeedLayout={onOpenFeedLayout}
         />
       )}
       {isLoading && <ArticleLabel
@@ -160,39 +161,39 @@ export default function FeaturedArticle({
       {article && !hasFeaturedArticle && !hasSupplementaryContent && (
         <ErrorMessage retry={retry} language={language} />
       )}
-      {hasFeaturedArticle && <h3 className="featuredArticleSectionTitle" lang={sectionLanguage}>
+      {feedSettings.featured && hasFeaturedArticle && <h3 className="featuredArticleSectionTitle" lang={sectionLanguage}>
         {getFeedSectionMessage(language, "featuredArticleLabel")}
       </h3>}
-      {hasFeaturedArticle && createArticleCard()}
-      {didYouKnow.length > 0 && (
+      {feedSettings.featured && hasFeaturedArticle && createArticleCard()}
+      {feedSettings.dailyDidYouKnow && didYouKnow.length > 0 && (
         <DidYouKnowSection
           didYouKnow={didYouKnow}
           handleArticleLinkClick={handleArticleLinkClick}
           language={language}
         />
       )}
-      {news.length > 0 && (
+      {feedSettings.dailyNews && news.length > 0 && (
         <NewsSection
           news={news}
           handleArticleLinkClick={handleArticleLinkClick}
           language={language}
         />
       )}
-      {onThisDay.length > 0 && (
+      {feedSettings.dailyOnThisDay && onThisDay.length > 0 && (
         <OnThisDaySection
           onThisDay={onThisDay}
           handleArticleLinkClick={handleArticleLinkClick}
           language={language}
         />
       )}
-      {trendingArticle && (
+      {feedSettings.trending && trendingArticle && (
         <TrendingArticleSection
           renderArticleCard={createArticleCard}
           trendingArticle={trendingArticle}
           language={language}
         />
       )}
-      {imageOfDay && (
+      {feedSettings.imageOfDay && imageOfDay && (
         <PictureOfTheDaySection
           imageOfDay={imageOfDay}
           failedImages={failedImages}
@@ -201,7 +202,7 @@ export default function FeaturedArticle({
           language={language}
         />
       )}
-      {mostReadArticles.length > 0 && (
+      {feedSettings.dailyMostRead && mostReadArticles.length > 0 && (
         <MostReadArticleSection
           article={article}
           handleArticleLinkClick={handleArticleLinkClick}

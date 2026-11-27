@@ -1,7 +1,9 @@
-import React, { useEffect, useState, useCallback, useRef } from "react";
+import React, { useEffect, useLayoutEffect, useState, useCallback, useRef } from "react";
 import log from "loglevel";
 import browser from "webextension-polyfill";
-import { initSettings, getSettings, setSettings } from "src/settings/settings";
+import {
+  initSettings, getSettings, setSettings, addSettingsChangeListener, removeSettingsChangeListener
+} from "src/settings/settings";
 import { updateLogLevel, overWriteLogLevel } from "src/common/log";
 import Header from "./Header";
 import InputArea from "./InputArea";
@@ -37,12 +39,17 @@ import { extractTextFromHtml } from "../../common/htmlUtils";
 import { RecentSearch } from "./RecentSearch";
 import { EmptySearchCard } from "./emptySearchCard";
 import { getWikipediaLanguages } from "../../common/generateLangOptions";
-import { getDefaultLangs } from "../../settings/defaultSettings";
+import { FEED_LAYOUT_SETTINGS, getDefaultLangs } from "../../settings/defaultSettings";
+import { FeedLayoutSettings } from "./FeedLayout";
 
 const logDir = "popup/PopupPage";
 const { navigationMenu: { HOME, SEARCH, FAVORITES, HISTORY }, POPUP_REQUEST_STORAGE_KEY } = CONFIG;
 const POPUP_VIEW_STATE_KEY = "popupViewState";
 const FEED_LANGUAGE_OPTIONS_KEY = "popupFeedLanguageOptions";
+
+const getFeedSettings = (settings) => Object.fromEntries(
+  FEED_LAYOUT_SETTINGS.map(({ key, id }) => [key, settings[id] ?? true])
+);
 
 const getStoredFeedLanguageOptions = () => {
   try {
@@ -183,6 +190,7 @@ export default function PopupPage() {
   const [fullArticleHistory, setFullArticleHistory] = useState(getStoredFullArticleHistory);
   const [selectLanguage, setSelectLanguage] = useState(false);
   const [feedLanguageOptions, setFeedLanguageOptions] = useState(getStoredFeedLanguageOptions);
+  const [feedLayout, setFeedLayout] = useState(false);
   const activeFullArticle = fullArticleHistory.at(-1) || null;
   const fullArticleToRestore = useRef(activeFullArticle);
   const activeFullArticleState = activeFullArticle
@@ -192,6 +200,25 @@ export default function PopupPage() {
   const isNextResultsOpen = popupViewStateReady && activeNextResultsId !== null;
   const isNextResultsVisible = isNextResultsOpen && !isFullArticleOpen;
   const inputRef = useRef(null);
+  const popupRef = useRef(null);
+  const feedScrollTop = useRef(0);
+  const searchScrollTop = useRef(0);
+  const isFeedVisible = activeView === HOME && !selectLanguage && !feedLayout &&
+    !isFullArticleOpen && !isNextResultsOpen;
+  const isSearchVisible = activeView === SEARCH && inputText.trim() !== "" &&
+    !isFullArticleOpen && !isNextResultsOpen;
+
+  const [feedSettings, setFeedSettings] = useState(() => Object.fromEntries(
+    FEED_LAYOUT_SETTINGS.map(({ key }) => [key, true])
+  ));
+  const [feedSettingsReady, setFeedSettingsReady] = useState(false);
+
+  useLayoutEffect(() => {
+    if (popupRef.current) {
+      if (isFeedVisible) popupRef.current.scrollTop = feedScrollTop.current;
+      else if (isSearchVisible) popupRef.current.scrollTop = searchScrollTop.current;
+    }
+  }, [isFeedVisible, isSearchVisible, inputText]);
 
   const loadingTimer = useRef(null);
   const themeClass = useRef(null);
@@ -277,6 +304,14 @@ export default function PopupPage() {
     return () => document.body.classList.remove("popup-page-next-results");
   }, [isNextResultsVisible]);
 
+  const handleFeedSettingChange = (key, value) => {
+    const setting = FEED_LAYOUT_SETTINGS.find((entry) => entry.key === key);
+    setFeedSettings((current) => ({ ...current, [key]: value }));
+    setSettings(setting.id, value).catch((error) => {
+      log.error(logDir, "Failed to save feed setting", error);
+    });
+  };
+
   /* -------- handlers -------- */
 
   const dismissHint = () => {
@@ -285,6 +320,7 @@ export default function PopupPage() {
   };
 
   const handleInputText = useCallback((text, isHistorySearch = false) => {
+    searchScrollTop.current = 0;
     setInputText(text);
     setResultPages([]);
     setActiveNextResultsId(null);
@@ -558,10 +594,19 @@ export default function PopupPage() {
     setFeedLang(defaultFeedLanguages[0]);
   };
 
+
+
   /* -------- init -------- */
 
   useEffect(() => {
     let mounted = true;
+
+    const handleFeedSettingsChange = (changes) => {
+      if (mounted && changes.Settings?.newValue) {
+        setFeedSettings(getFeedSettings(changes.Settings.newValue));
+      }
+    };
+    addSettingsChangeListener(handleFeedSettingsChange);
 
     const init = async () => {
       await initSettings();
@@ -575,6 +620,10 @@ export default function PopupPage() {
 
       if (!mounted) return;
 
+      setFeedSettings(Object.fromEntries(
+        FEED_LAYOUT_SETTINGS.map(({ key, id }) => [key, getSettings(id) ?? true])
+      ));
+      setFeedSettingsReady(true);
       await getSearchHistory(() => mounted, searchHistoryRef, setSearchHistory);
       await getFavorites(() => mounted, setFavorites);
 
@@ -621,6 +670,7 @@ export default function PopupPage() {
 
     return () => {
       mounted = false;
+      removeSettingsChangeListener(handleFeedSettingsChange);
       clearTimerRef(loadingTimer);
       if (themeClass.current) {
         document.documentElement.classList.remove(themeClass.current);
@@ -632,6 +682,11 @@ export default function PopupPage() {
   /* -------- render -------- */
   return (
     <div
+      ref={popupRef}
+      onScroll={(event) => {
+        if (isFeedVisible) feedScrollTop.current = event.currentTarget.scrollTop;
+        else if (isSearchVisible) searchScrollTop.current = event.currentTarget.scrollTop;
+      }}
       className={[
         rtlLanguageClassName,
         (activeView === FAVORITES ||
@@ -673,8 +728,17 @@ export default function PopupPage() {
           onClose={() => setSelectLanguage(false)}
         />
       )}
+      {feedLayout && (
+        <FeedLayoutSettings
+          feedSettings={feedSettings}
+          onSettingChange={handleFeedSettingChange}
+          disabled={!feedSettingsReady}
+          language={feedLang}
+          onClose={() => setFeedLayout(false)}
+        />
+      )}
       <FeaturedArticle
-        active={activeView === HOME && !selectLanguage}
+        active={activeView === HOME && !selectLanguage && !feedLayout}
         addToFavorites={handleAddFavorite}
         favorites={favorites}
         feedLanguageOptions={feedLanguageOptions}
@@ -685,6 +749,8 @@ export default function PopupPage() {
         removeFromFavorites={handleRemoveFavorite}
         setFeedLang={setFeedLang}
         setSelectLanguage={setSelectLanguage}
+        onOpenFeedLayout={() => setFeedLayout(true)}
+        feedSettings={feedSettings}
       />
       {activeView === FAVORITES && (
         <FavoritesPage
@@ -757,6 +823,7 @@ export default function PopupPage() {
       )}
       {isNextResultsOpen && (
         <NextResults
+          visible={isNextResultsVisible}
           isLoading={isLoadingSearch}
           pageId={activeNextResultsId}
           rangeStart={(activeNextResultPage?.offset ?? searchRequest?.offset ?? 0) + 1}

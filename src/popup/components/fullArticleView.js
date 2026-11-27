@@ -42,7 +42,7 @@ export function FullArticleView({
         }
 
         const anchor = event.target.closest("a[href]");
-        if (!anchor) return;
+        if (!anchor || anchor.classList.contains("mw-file-description")) return;
 
         const articleUrl = new URL(anchor.href);
         const languageCode = language.toLowerCase();

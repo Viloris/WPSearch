@@ -1,8 +1,9 @@
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useLayoutEffect, useRef } from "react";
 import { getLocaleMessage } from "../../common/i18n";
 
 export default function NextResults({
     children,
+    visible,
     isLoading,
     pageId,
     rangeStart,
@@ -17,9 +18,17 @@ export default function NextResults({
     const previousLabel = getLocaleMessage("previousResultsLabel");
     const nextLabel = getLocaleMessage("moreResultsLabel");
     const contentRef = useRef(null);
+    const scrollTop = useRef(0);
+
+    useLayoutEffect(() => {
+        if (visible && contentRef.current) {
+            contentRef.current.scrollTop = scrollTop.current;
+        }
+    }, [visible]);
 
     useEffect(() => {
         if (!isLoading && pageId !== null) {
+            scrollTop.current = 0;
             contentRef.current?.scrollTo({ top: 0 });
         }
     }, [isLoading, pageId]);
@@ -64,6 +73,9 @@ export default function NextResults({
                 ref={contentRef}
                 className="next-results__content"
                 aria-busy={isLoading}
+                onScroll={(event) => {
+                    if (visible) scrollTop.current = event.currentTarget.scrollTop;
+                }}
             >
                 {children}
             </div>

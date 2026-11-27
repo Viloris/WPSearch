@@ -42,6 +42,36 @@
     text-align-last: center;
     border: 1px solid var(--line);
     border-radius: 6px;
+    background: var(--main-bg);
+    color: var(--sub-text);
+    cursor: pointer;
+
+    option {
+      background: var(--main-bg);
+      color: var(--main-text);
+    }
+
+    &:hover,
+    &:focus-visible {
+      color: var(--highlight);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--highlight);
+    }
+  }
+
+  .featuredArticleSettingsButton {
+    display: inline-flex;
+    flex: 0 0 28px;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    margin-inline-start: auto;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
     background: transparent;
     color: var(--sub-text);
     cursor: pointer;
@@ -53,6 +83,17 @@
 
     &:focus-visible {
       outline: 2px solid var(--highlight);
+    }
+
+    svg {
+      display: block;
+      width: 16px;
+      height: 16px;
+      transition: transform 300ms ease;
+    }
+
+    &:hover svg {
+      transform: rotate(90deg);
     }
   }
 

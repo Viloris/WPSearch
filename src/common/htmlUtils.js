@@ -5,6 +5,7 @@ import CONFIG from "../config.json";
 const {
     protocolHttps,
     WIKIPEDIA_DOMAIN,
+    COMMONS_BASE_URL,
     WKIMEDIA_THUMB_API_URL,
     WKIMEDIA_UPLOAD_API_URL
 } = CONFIG;
@@ -166,15 +167,22 @@ export function sanitizeExtractHtml(html, language, disableReferenceLinks = fals
 
         /* Preserve links to other Wikipedia articles */
         if (sourceElement.tagName === HTML_A) {
+            const isFileDescription = sourceElement.classList.contains("mw-file-description");
             if (
                 !isRedLink &&
                 !isReferenceLink &&
                 articleUrl?.protocol === protocolHttps &&
-                articleUrl.hostname === `${language}${WIKIPEDIA_DOMAIN}`
+                (
+                    articleUrl.hostname === `${language}${WIKIPEDIA_DOMAIN}` ||
+                    (isFileDescription && articleUrl.hostname === COMMONS_BASE_URL)
+                )
             ) {
                 safeElement.setAttribute(HTML_href, articleUrl.href);
                 safeElement.setAttribute("target", "_blank");
                 safeElement.setAttribute("rel", "noopener noreferrer");
+                if (isFileDescription) {
+                    safeElement.setAttribute("class", "mw-file-description");
+                }
             }
         }
 

@@ -13,6 +13,7 @@ export function SelectLanguage({
   const closeLabel = getLocaleMessage("closeSelectLanguageLabel");
   const [searchTerm, setSearchTerm] = useState("");
   const normalizedSearchTerm = searchTerm.trim().toLocaleLowerCase();
+  const languageNames = new Map(languages.map(({ value, name }) => [value, name]));
   const filteredLanguages = languages.filter((lang) =>
     `${lang.name} ${lang.value}`.toLocaleLowerCase().includes(normalizedSearchTerm)
   );
@@ -54,20 +55,23 @@ export function SelectLanguage({
         {pinnedLanguages.length > 0 && (
           <>
             <ol>
-              {pinnedLanguages.map((lang) => (
-                <li key={lang}>
-                  {lang}
-                  {!defaultLanguages.includes(lang) && (
-                    <button
-                      type="button"
-                      aria-label={`${getLocaleMessage("clear")} ${lang}`}
-                      onClick={() => onRemove(lang)}
-                    >
-                      <TrashIcon aria-hidden="true" />
-                    </button>
-                  )}
-                </li>
-              ))}
+              {pinnedLanguages.map((lang) => {
+                const name = languageNames.get(lang) || lang;
+                return (
+                  <li key={lang}>
+                    {name}
+                    {!defaultLanguages.includes(lang) && (
+                      <button
+                        type="button"
+                        aria-label={`${getLocaleMessage("clear")} ${name}`}
+                        onClick={() => onRemove(lang)}
+                      >
+                        <TrashIcon aria-hidden="true" />
+                      </button>
+                    )}
+                  </li>
+                );
+              })}
             </ol>
             <hr />
           </>

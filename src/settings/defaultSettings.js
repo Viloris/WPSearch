@@ -16,6 +16,16 @@ const { DEFAULT_LANGUAGE, SECOND_LANGUAGE, CTRL, CMD, SHIFT, ALT,
 } = CONFIG;
 const WIKIPEDIA_LANGUAGES = getWikipediaLanguages();
 
+export const FEED_LAYOUT_SETTINGS = [
+    { key: "featured", id: "feedFeatured", title: "featuredArticleLabel" },
+    { key: "trending", id: "feedTrending", title: "dailyTrendingArticleLabel" },
+    { key: "dailyDidYouKnow", id: "feedDidYouKnow", title: "dailyDidYouKnowLabel" },
+    { key: "dailyNews", id: "feedNews", title: "dailyNewsLabel" },
+    { key: "dailyOnThisDay", id: "feedOnThisDay", title: "dailyOnThisDayLabel" },
+    { key: "imageOfDay", id: "feedImageOfDay", title: "dailyImageOfDayLabel" },
+    { key: "dailyMostRead", id: "feedMostRead", title: "dailyMostReadLabel" }
+];
+
 export const getDefaultLangs = () => {
     const uiLang = browser.i18n.getUILanguage().toLowerCase();
     const languageCandidates = [uiLang, uiLang.split(/[-_]/)[0]];
@@ -66,7 +76,12 @@ export default [
                         useRawOptionName: true
                     }
                 ]
-            },
+            }
+        ]
+    },
+    {
+        category: "feedLabel",
+        elements: [
             {
                 id: "feedLang",
                 title: "feedLangLabel",
@@ -76,7 +91,20 @@ export default [
                 options: WIKIPEDIA_LANGUAGES,
                 useRawOptionName: true
             },
-        ]
+            {
+                id: "feedLayout",
+                title: "feedLayoutLabel",
+                captions: ["feedLayoutCaptionLabel"],
+                type: NONE,
+                childElements: FEED_LAYOUT_SETTINGS.map(({ id, title }) => ({
+                    id,
+                    title,
+                    captions: [],
+                    type: CHECKBOX,
+                    controlled: true,
+                    default: true
+                }))
+            }]
     },
     {
         category: "webPageLabel",

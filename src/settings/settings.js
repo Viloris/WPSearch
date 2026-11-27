@@ -1,6 +1,6 @@
 import browser from "webextension-polyfill";
 import log from "loglevel";
-import defaultSettings from "./defaultSettings";
+import defaultSettings, { FEED_LAYOUT_SETTINGS } from "./defaultSettings";
 
 const logDir = "settings/settings";
 const SETTINGS = "Settings";
@@ -15,6 +15,13 @@ export const initSettings = async () => {
     const response = await browser.storage.local.get(SETTINGS);
     currentSettings = response.Settings || {};
     let shouldSave = false;
+
+    for (const { id, key } of FEED_LAYOUT_SETTINGS) {
+        if (currentSettings[id] === undefined && typeof currentSettings.feedSettings?.[key] === "boolean") {
+            currentSettings[id] = currentSettings.feedSettings[key];
+            shouldSave = true;
+        }
+    }
 
     const pushSettings = (element) => {
         if (element.id == undefined || element.default == undefined) return;

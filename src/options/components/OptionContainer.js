@@ -43,7 +43,8 @@ export default function OptionContainer(props) {
             type="checkbox"
             id={formId}
             onChange={handleCheckedChange}
-            defaultChecked={currentValue}
+            checked={props.controlled ? currentValue : undefined}
+            defaultChecked={props.controlled ? undefined : currentValue}
           />
           <span className="checkbox" />
         </label>

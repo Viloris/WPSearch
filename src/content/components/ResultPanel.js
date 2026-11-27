@@ -104,7 +104,7 @@ export default function ResultPanel({
   const handleArticleClick = (event) => {
     if (!(event.target instanceof Element)) return;
     const anchor = event.target.closest("a[href]");
-    if (!anchor || !activeArticle) return;
+    if (!anchor || !activeArticle || anchor.classList.contains("mw-file-description")) return;
 
     let articleUrl;
     try {
