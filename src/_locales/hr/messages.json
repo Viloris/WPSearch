@@ -83,6 +83,12 @@
     "closeFeedLayoutSettingsLabel": {
         "message": "Zatvori postavke izgleda sažetka"
     },
+    "moveFeedSectionUp": {
+        "message": "Pomakni $1 prema gore"
+    },
+    "moveFeedSectionDown": {
+        "message": "Pomakni $1 prema dolje"
+    },
     "feedLoadingLabel": {
         "message": "Učitavanje sažetka..."
     },

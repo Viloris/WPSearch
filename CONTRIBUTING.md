@@ -24,6 +24,19 @@ A fejlesztéshez használd a watch build scriptet:
 npm run watch-dev
 ```
 
+- Popup felépítése
+
+A `src/popup/components/PopupPage.js` hangolja össze a popup nézeteit.
+A keresés, a teljes cikkek, a feed beállításai és az inicializálás a
+`src/popup/` megfelelő hookjaiban találhatók; a popup tárolási segédfüggvényei
+a `popupStorage.js` fájlban vannak.
+
+Az automatizált tesztek futtatása:
+
+```bash
+node --test tests/*.test.cjs
+```
+
 - Beállítások cache és listener API
 
 A projekt mostantól központi settings kezelőt használ. Használd az alábbi API-t a beállítás-változások figyelésére:

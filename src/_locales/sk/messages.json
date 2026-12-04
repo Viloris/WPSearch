@@ -83,6 +83,12 @@
     "closeFeedLayoutSettingsLabel": {
         "message": "Zavrieť nastavenia rozloženia prehľadu"
     },
+    "moveFeedSectionUp": {
+        "message": "Presunúť $1 nahor"
+    },
+    "moveFeedSectionDown": {
+        "message": "Presunúť $1 nadol"
+    },
     "feedLoadingLabel": {
         "message": "Načítava sa prehľad..."
     },

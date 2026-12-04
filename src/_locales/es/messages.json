@@ -83,6 +83,12 @@
     "closeFeedLayoutSettingsLabel": {
         "message": "Cerrar la configuración del diseño de novedades"
     },
+    "moveFeedSectionUp": {
+        "message": "Mover $1 hacia arriba"
+    },
+    "moveFeedSectionDown": {
+        "message": "Mover $1 hacia abajo"
+    },
     "feedLoadingLabel": {
         "message": "Cargando novedades..."
     },

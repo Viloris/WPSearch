@@ -83,6 +83,12 @@
     "closeFeedLayoutSettingsLabel": {
         "message": "Close feed layout settings"
     },
+    "moveFeedSectionUp": {
+        "message": "Move $1 up"
+    },
+    "moveFeedSectionDown": {
+        "message": "Move $1 down"
+    },
     "feedLoadingLabel": {
         "message": "Feed loading..."
     },

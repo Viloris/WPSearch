@@ -17,6 +17,7 @@ WPSearch is a small webextension that lets you look up Wikipedia articles in a f
 - Expand a search result to read the full Wikipedia article in the popup
 - Localization in several languages (en, de, fr, hu, …)
 - Feed section headings follow the feed language when a translation is available; otherwise they use the interface language.
+- Use the arrows in feed layout settings to reorder sections. The order is saved locally, including for hidden or currently unavailable sections.
 - Build pipeline generating separate Chrome/Firefox packages
 
 ## 💻 Installation

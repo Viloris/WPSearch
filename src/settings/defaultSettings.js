@@ -18,10 +18,10 @@ const WIKIPEDIA_LANGUAGES = getWikipediaLanguages();
 
 export const FEED_LAYOUT_SETTINGS = [
     { key: "featured", id: "feedFeatured", title: "featuredArticleLabel" },
-    { key: "trending", id: "feedTrending", title: "dailyTrendingArticleLabel" },
     { key: "dailyDidYouKnow", id: "feedDidYouKnow", title: "dailyDidYouKnowLabel" },
     { key: "dailyNews", id: "feedNews", title: "dailyNewsLabel" },
     { key: "dailyOnThisDay", id: "feedOnThisDay", title: "dailyOnThisDayLabel" },
+    { key: "trending", id: "feedTrending", title: "dailyTrendingArticleLabel" },
     { key: "imageOfDay", id: "feedImageOfDay", title: "dailyImageOfDayLabel" },
     { key: "dailyMostRead", id: "feedMostRead", title: "dailyMostReadLabel" }
 ];

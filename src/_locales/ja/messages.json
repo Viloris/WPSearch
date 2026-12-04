@@ -83,6 +83,12 @@
     "closeFeedLayoutSettingsLabel": {
         "message": "フィードのレイアウト設定を閉じる"
     },
+    "moveFeedSectionUp": {
+        "message": "$1を上へ移動"
+    },
+    "moveFeedSectionDown": {
+        "message": "$1を下へ移動"
+    },
     "feedLoadingLabel": {
         "message": "フィードを読み込み中..."
     },

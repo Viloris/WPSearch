@@ -22,3 +22,7 @@ export function splitLine(text) {
 export function normalizeString(string) {
     return string.trim().replace(/_/g, " ").toLowerCase();
 }
+
+export function replaceUnderscoresWithSpaces(string) {
+    return string.replace(/_/g, " ");
+}

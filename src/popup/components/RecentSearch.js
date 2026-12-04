@@ -3,7 +3,7 @@ import { getLocaleMessage } from "../../common/i18n";
 
 export function RecentSearch({ searchHistory, handleHistorySelect }) {
     return (
-        <div className="recent-search-terms"        >
+        <div className="recent-search-terms">
             {getLocaleMessage("recentSearchTerms")}:&nbsp;&nbsp;
             {searchHistory.slice(0, 3).map((term, index) => (
                 <SearchTerm

@@ -21,36 +21,57 @@ export function ArticleHeader({ language, feedLanguageOptions = [], setFeedLang,
             </h1>
             <h1>
                 {getWikipediaName(language)}
-                <button
-                    type="button"
-                    className="featuredArticleSettingsButton"
-                    title={feedLayoutSettingsLabel}
-                    aria-label={feedLayoutSettingsLabel}
-                    onClick={onOpenFeedLayout}
-                >
-                    <SettingsIcon aria-hidden="true" />
-                </button>
-                <select
-                    className="featuredArticleSettings"
-                    title={feedLangSettingLabel}
-                    aria-label={feedLangSettingLabel}
-                    value={language}
-                    onChange={(event) => {
-                        if (event.target.value === "default") {
-                            setSelectLanguage(true);
-                            return;
-                        }
-                        setFeedLang(event.target.value);
-                    }}
-                >
-                    {options.map((lang) => (
-                        <option key={lang} value={lang}>{lang}</option>
-                    ))}
-                    <hr />
-                    <option key="default" value="default">{getLocaleMessage("selectLanguage")}</option>
-                </select>
+                <FeedLayoutButton
+                    feedLayoutSettingsLabel={feedLayoutSettingsLabel}
+                    onOpenFeedLayout={onOpenFeedLayout}
+                />
+                <LanguageSelector
+                    feedLangSettingLabel={feedLangSettingLabel}
+                    language={language}
+                    setSelectLanguage={setSelectLanguage}
+                    setFeedLang={setFeedLang}
+                    options={options}
+                />
             </h1>
         </>
+    );
+}
+
+function LanguageSelector({ feedLangSettingLabel, language, setSelectLanguage, setFeedLang, options }) {
+    return (
+        <select
+            className="featuredArticleSettings"
+            title={feedLangSettingLabel}
+            aria-label={feedLangSettingLabel}
+            value={language}
+            onChange={(event) => {
+                if (event.target.value === "default") {
+                    setSelectLanguage(true);
+                    return;
+                }
+                setFeedLang(event.target.value);
+            }}
+        >
+            {options.map((lang) => (
+                <option key={lang} value={lang}>{lang}</option>
+            ))}
+            <option disabled>──────────</option>
+            <option key="default" value="default">{getLocaleMessage("selectLanguage")}</option>
+        </select>
+    );
+}
+
+function FeedLayoutButton({ feedLayoutSettingsLabel, onOpenFeedLayout }) {
+    return (
+        <button
+            type="button"
+            className="featuredArticleSettingsButton"
+            title={feedLayoutSettingsLabel}
+            aria-label={feedLayoutSettingsLabel}
+            onClick={onOpenFeedLayout}
+        >
+            <SettingsIcon aria-hidden="true" />
+        </button>
     );
 }
 
