@@ -18,7 +18,7 @@ export function ArticleTitle({ fullArticleState, language, title }) {
                     title={articleLinkTooltip}
                     aria-label={articleLinkTooltip}
                 >
-                    <h2>{title.replaceAll(/_/g, " ")}</h2>
+                    <h3>{title.replaceAll(/_/g, " ")}</h3>
                 </a>
                 <a
                     className="fullArticleView-open-link"

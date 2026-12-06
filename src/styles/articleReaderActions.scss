@@ -15,20 +15,21 @@
   > .mediaAction > button {
     all: initial;
     align-items: center;
-    background: var(--highlight-bg);
-    border: 1px solid var(--line);
+    //background: var(--highlight-bg);
+    //border: 1px solid var(--line);
     border-radius: 50%;
     box-sizing: content-box;
     color: var(--highlight);
     cursor: pointer;
     display: flex;
-    height: 30px;
+    height: 20px;
     justify-content: center;
-    width: 30px;
+    width: 20px;
 
     &:hover:not(:disabled) {
       color: var(--highlight);
-      background: color-mix(in srgb, var(--highlight-bg) 92%, black);
+      box-shadow: 0 2px 8px rgb(0 0 0 / 16%);
+      //background: color-mix(in srgb, var(--highlight-bg) 92%, black);
     }
 
     &:focus-visible {
@@ -45,6 +46,10 @@
   .resultFooterButtonIcon {
     width: 16px;
     height: 16px;
+  }
+
+  .expandViewButton path {
+    stroke: currentColor;
   }
 
   .articleReaderFavoriteButton--saved svg {

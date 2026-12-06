@@ -1,0 +1,62 @@
+{
+    "DEFAULT_LAYOUT": {
+        "fontSize": 4,
+        "fontType": "serif",
+        "lineHeight": 5,
+        "paragraphSpacing": 5,
+        "letterSpacing": 5,
+        "theme": "light"
+    },
+    "THEME_OPTIONS": [
+        [
+            "light",
+            "lightLabel"
+        ],
+        [
+            "sepia",
+            "sepiaLabel"
+        ],
+        [
+            "dark",
+            "darkLabel"
+        ]
+    ],
+    "FONT_OPTIONS": [
+        {
+            "labelKey": "fontSerifLabel",
+            "value": "serif"
+        },
+        {
+            "labelKey": "fontSansSerifLabel",
+            "value": "sans-serif"
+        },
+        {
+            "labelKey": "fontMonospaceLabel",
+            "value": "monospace"
+        },
+        {
+            "label": "Georgia",
+            "value": "Georgia, serif"
+        },
+        {
+            "label": "Times New Roman",
+            "value": "\"Times New Roman\", \"Liberation Serif\", serif"
+        },
+        {
+            "label": "Arial",
+            "value": "Arial, \"Liberation Sans\", sans-serif"
+        },
+        {
+            "label": "Verdana",
+            "value": "Verdana, \"DejaVu Sans\", sans-serif"
+        },
+        {
+            "label": "Trebuchet MS",
+            "value": "\"Trebuchet MS\", sans-serif"
+        },
+        {
+            "label": "Courier New",
+            "value": "\"Courier New\", \"Liberation Mono\", monospace"
+        }
+    ]
+}

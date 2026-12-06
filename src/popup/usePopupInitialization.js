@@ -40,7 +40,6 @@ export const usePopupInitialization = ({
       themeClass.current = `${getSettings("theme")}-theme`;
       document.documentElement.classList.add(themeClass.current);
       document.body.classList.add(themeClass.current);
-      document.body.style.width = "348px";
       if (!mounted) return;
 
       setFeedSettings(Object.fromEntries(

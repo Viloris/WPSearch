@@ -1,5 +1,6 @@
 import React from "react";
 import { getLocaleMessage } from "../../common/i18n";
+import CloseIcon from "../../icons/close-solar.svg";
 
 export function CloseButton({ onClose }) {
     const closeCaption = getLocaleMessage("closeFullArticleLabel");
@@ -11,7 +12,7 @@ export function CloseButton({ onClose }) {
             aria-label={closeCaption}
             title={closeCaption}
         >
-            ×
+            <CloseIcon className="resultFooterButtonIcon" />
         </button>
     )
 }
