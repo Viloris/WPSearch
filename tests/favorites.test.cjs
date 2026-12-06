@@ -124,6 +124,12 @@ test("result and full article buttons remove the matching saved entry", () => {
             FullArticleFavoriteButton: stub
         },
         "../../../components/actionButtons/CloseButton": { CloseButton: stub },
+        "../../../components/actionButtons/LayoutSettingsButton": {
+            LayoutSettingsButton: stub
+        },
+        "../../../components/actionButtons/ExpandViewButton": {
+            ExpandViewButton: stub
+        },
         "../../../styles/articleReaderActions.scss": {},
         "../../../common/favorites": { findFavorite }
     }).ArticleHeader;
@@ -149,7 +155,9 @@ test("result and full article buttons remove the matching saved entry", () => {
         favorites: [{ ...article, summary: "Short extract" }],
         removeFromFavorites
     });
-    const favoriteButton = header.props.children[2].props.children[2];
+    const favoriteButton = header.props.children[0].props.children[1].props.children.find(
+        (child) => child?.props?.handleToggleFavorite
+    );
     assert.equal(favoriteButton.props.isSaved, true);
     favoriteButton.props.handleToggleFavorite();
     assert.deepEqual(removed, ["Full article text", "Short extract"]);

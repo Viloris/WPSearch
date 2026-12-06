@@ -1351,6 +1351,7 @@ test("popup initialization preserves request, selection, and restored article pr
         let removed = false;
         const calls = [];
         const classList = { add: () => {}, remove: () => {} };
+        const bodyStyle = { width: "688px" };
         const noop = () => {};
         const react = {
             ...React,
@@ -1384,7 +1385,7 @@ test("popup initialization preserves request, selection, and restored article pr
             "./handleSearchHistory": { getSearchHistory: async () => {} },
             "./useFeedSettings": { getFeedSettings: () => ({}) }
         }, undefined, {
-            document: { documentElement: { classList }, body: { classList, style: {} } }
+            document: { documentElement: { classList }, body: { classList, style: bodyStyle } }
         });
         usePopupInitialization({
             setTargetLang: noop, setTabInfo: noop, setHideInformationLabel: noop,
@@ -1399,6 +1400,7 @@ test("popup initialization preserves request, selection, and restored article pr
         const cleanup = effect();
         await new Promise((resolve) => setImmediate(resolve));
         assert.deepEqual(calls, scenario.expected);
+        assert.equal(bodyStyle.width, "688px");
         assert.equal(removed, Boolean(scenario.request));
         cleanup();
     }

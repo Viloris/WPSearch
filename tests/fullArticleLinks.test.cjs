@@ -18,7 +18,7 @@ class Element {
     }
 }
 
-function loadComponent(file, dependencies) {
+function loadComponent(file, dependencies, globals = {}) {
     const source = readFileSync(path.join(__dirname, "../src", file), "utf8");
     const code = babel.transformSync(source, {
         presets: [
@@ -31,6 +31,7 @@ function loadComponent(file, dependencies) {
         exports,
         Element,
         URL,
+        ...globals,
         require: (name) => {
             if (name in dependencies) return dependencies[name];
             throw new Error(`Unexpected dependency: ${name}`);
@@ -53,21 +54,46 @@ test("popup opens file descriptions externally and keeps article navigation inte
     const navigations = [];
     const react = {
         ...React,
+        useEffect: () => {},
         useRef: () => ({ current: { scrollTop: 42 } }),
-        useLayoutEffect: () => {}
+        useLayoutEffect: () => {},
+        useState: (initial) => [typeof initial === "function" ? initial() : initial, () => {}]
     };
+    const navigation = loadComponent("common/articleNavigation.js", { "../config.json": config });
     const { FullArticleView } = loadComponent("popup/components/fullArticleView.js", {
         react,
+        loglevel: { error: () => {} },
+        "webextension-polyfill": {},
         "../../config.json": config,
+        "../../common/i18n": { getLocaleMessage: () => "" },
+        "../../common/articleNavigation": navigation,
         "./fullArticleView/ArticleHeader": { ArticleHeader: () => null },
-        "./fullArticleView/ArticleContent": { ArticleContent: () => null }
+        "./fullArticleView/ArticleContent": {
+            ArticleContent: (props) => React.createElement("div", {
+                className: "fullArticleView-content",
+                ...props
+            })
+        },
+        "./fullArticleView/LayoutSettings": {
+            getStoredLayoutSettings: () => ({
+                fontSize: 5,
+                fontType: "sans-serif",
+                lineHeight: 5,
+                paragraphSpacing: 5,
+                letterSpacing: 5,
+                theme: "light"
+            }),
+            normalizeLayoutSettings: (value) => value
+        }
     });
     const view = FullArticleView({
         language: "hu",
         onNavigateArticle: (...args) => navigations.push(args)
     });
-    const handler = view.props.children[1].props.handleContentClick;
-
+    const articleContent = view.props.children[0].props.children.find(
+        (child) => child?.props?.handleContentClick
+    );
+    const handler = articleContent.props.handleContentClick;
     assert.equal(click(handler, "https://hu.wikipedia.org/wiki/F%C3%A1jl:Example.jpg", true), false);
     assert.equal(click(handler, "https://commons.wikimedia.org/wiki/File:Example.jpg", true), false);
     assert.equal(navigations.length, 0);
