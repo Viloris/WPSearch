@@ -77,6 +77,57 @@
     "feedLayoutSettingsLabel": {
         "message": "Feedelrendezés beállításai"
     },
+    "restoreArticleLayoutDefaultsLabel": {
+        "message": "Olvasási alapbeállítások visszaállítása"
+    },
+    "readingLayoutDefaultValueLabel": {
+        "message": "Alapértelmezett"
+    },
+    "readingLayoutSaveErrorLabel": {
+        "message": "Nem sikerült menteni az olvasási elrendezés beállításait."
+    },
+    "expandArticleViewLabel": {
+        "message": "Cikknézet kiszélesítése"
+    },
+    "collapseArticleViewLabel": {
+        "message": "Cikknézet összeszűkítése"
+    },
+    "readingLayoutSettingsLabel": {
+        "message": "Olvasási elrendezés beállításai"
+    },
+    "readingLayoutLabel": {
+        "message": "Olvasási elrendezés"
+    },
+    "closeReadingLayoutSettingsLabel": {
+        "message": "Olvasási elrendezés beállításainak bezárása"
+    },
+    "fontTypeLabel": {
+        "message": "Betűtípus"
+    },
+    "fontSerifLabel": {
+        "message": "Talpas"
+    },
+    "fontSansSerifLabel": {
+        "message": "Talpatlan"
+    },
+    "fontMonospaceLabel": {
+        "message": "Egyenletes szélességű"
+    },
+    "lineHeightLabel": {
+        "message": "Sormagasság"
+    },
+    "paragraphSpacingLabel": {
+        "message": "Bekezdések közötti térköz"
+    },
+    "letterSpacingLabel": {
+        "message": "Betűköz"
+    },
+    "articleThemeLabel": {
+        "message": "Cikk témája"
+    },
+    "sepiaLabel": {
+        "message": "Szépia"
+    },
     "feedLayoutSettingsDescription": {
         "message": "Válaszd ki, mely szakaszok jelenjenek meg a feedben."
     },

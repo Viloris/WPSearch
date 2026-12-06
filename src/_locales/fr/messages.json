@@ -83,6 +83,57 @@
     "closeFeedLayoutSettingsLabel": {
         "message": "Fermer les paramètres de disposition du feed"
     },
+    "restoreArticleLayoutDefaultsLabel": {
+        "message": "Rétablir les paramètres de lecture par défaut"
+    },
+    "readingLayoutDefaultValueLabel": {
+        "message": "Par défaut"
+    },
+    "readingLayoutSaveErrorLabel": {
+        "message": "Impossible d’enregistrer les paramètres de mise en page de lecture."
+    },
+    "expandArticleViewLabel": {
+        "message": "Élargir la vue de l’article"
+    },
+    "collapseArticleViewLabel": {
+        "message": "Réduire la vue de l’article"
+    },
+    "readingLayoutSettingsLabel": {
+        "message": "Paramètres de mise en page de lecture"
+    },
+    "readingLayoutLabel": {
+        "message": "Mise en page de lecture"
+    },
+    "closeReadingLayoutSettingsLabel": {
+        "message": "Fermer les paramètres de mise en page de lecture"
+    },
+    "fontTypeLabel": {
+        "message": "Type de police"
+    },
+    "fontSerifLabel": {
+        "message": "Avec empattement"
+    },
+    "fontSansSerifLabel": {
+        "message": "Sans empattement"
+    },
+    "fontMonospaceLabel": {
+        "message": "À chasse fixe"
+    },
+    "lineHeightLabel": {
+        "message": "Hauteur de ligne"
+    },
+    "paragraphSpacingLabel": {
+        "message": "Espacement des paragraphes"
+    },
+    "letterSpacingLabel": {
+        "message": "Espacement des lettres"
+    },
+    "articleThemeLabel": {
+        "message": "Thème de l’article"
+    },
+    "sepiaLabel": {
+        "message": "Sépia"
+    },
     "moveFeedSectionUp": {
         "message": "Déplacer $1 vers le haut"
     },

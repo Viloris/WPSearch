@@ -83,6 +83,57 @@
     "closeFeedLayoutSettingsLabel": {
         "message": "Close feed layout settings"
     },
+    "restoreArticleLayoutDefaultsLabel": {
+        "message": "Restore reading defaults"
+    },
+    "readingLayoutDefaultValueLabel": {
+        "message": "Default"
+    },
+    "readingLayoutSaveErrorLabel": {
+        "message": "Could not save the reading layout settings."
+    },
+    "expandArticleViewLabel": {
+        "message": "Expand article view"
+    },
+    "collapseArticleViewLabel": {
+        "message": "Reduce article view"
+    },
+    "readingLayoutSettingsLabel": {
+        "message": "Reading layout settings"
+    },
+    "readingLayoutLabel": {
+        "message": "Reading layout"
+    },
+    "closeReadingLayoutSettingsLabel": {
+        "message": "Close reading layout settings"
+    },
+    "fontTypeLabel": {
+        "message": "Font type"
+    },
+    "fontSerifLabel": {
+        "message": "Serif"
+    },
+    "fontSansSerifLabel": {
+        "message": "Sans-serif"
+    },
+    "fontMonospaceLabel": {
+        "message": "Monospace"
+    },
+    "lineHeightLabel": {
+        "message": "Line height"
+    },
+    "paragraphSpacingLabel": {
+        "message": "Paragraph spacing"
+    },
+    "letterSpacingLabel": {
+        "message": "Letter spacing"
+    },
+    "articleThemeLabel": {
+        "message": "Article theme"
+    },
+    "sepiaLabel": {
+        "message": "Sepia"
+    },
     "moveFeedSectionUp": {
         "message": "Move $1 up"
     },

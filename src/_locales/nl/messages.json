@@ -83,6 +83,57 @@
     "closeFeedLayoutSettingsLabel": {
         "message": "Feedindelingsinstellingen sluiten"
     },
+    "restoreArticleLayoutDefaultsLabel": {
+        "message": "Standaardinstellingen voor lezen herstellen"
+    },
+    "readingLayoutDefaultValueLabel": {
+        "message": "Standaard"
+    },
+    "readingLayoutSaveErrorLabel": {
+        "message": "De instellingen voor de leesweergave konden niet worden opgeslagen."
+    },
+    "expandArticleViewLabel": {
+        "message": "Artikelweergave verbreden"
+    },
+    "collapseArticleViewLabel": {
+        "message": "Artikelweergave versmallen"
+    },
+    "readingLayoutSettingsLabel": {
+        "message": "Instellingen voor de leesweergave"
+    },
+    "readingLayoutLabel": {
+        "message": "Leesweergave"
+    },
+    "closeReadingLayoutSettingsLabel": {
+        "message": "Instellingen voor de leesweergave sluiten"
+    },
+    "fontTypeLabel": {
+        "message": "Lettertype"
+    },
+    "fontSerifLabel": {
+        "message": "Serif"
+    },
+    "fontSansSerifLabel": {
+        "message": "Sans-serif"
+    },
+    "fontMonospaceLabel": {
+        "message": "Monospace"
+    },
+    "lineHeightLabel": {
+        "message": "Regelhoogte"
+    },
+    "paragraphSpacingLabel": {
+        "message": "Alinea-afstand"
+    },
+    "letterSpacingLabel": {
+        "message": "Letterafstand"
+    },
+    "articleThemeLabel": {
+        "message": "Artikelthema"
+    },
+    "sepiaLabel": {
+        "message": "Sepia"
+    },
     "moveFeedSectionUp": {
         "message": "$1 omhoog verplaatsen"
     },

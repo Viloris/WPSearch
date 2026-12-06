@@ -83,6 +83,57 @@
     "closeFeedLayoutSettingsLabel": {
         "message": "Закрыть настройки ленты"
     },
+    "restoreArticleLayoutDefaultsLabel": {
+        "message": "Восстановить настройки чтения по умолчанию"
+    },
+    "readingLayoutDefaultValueLabel": {
+        "message": "По умолчанию"
+    },
+    "readingLayoutSaveErrorLabel": {
+        "message": "Не удалось сохранить настройки макета чтения."
+    },
+    "expandArticleViewLabel": {
+        "message": "Расширить вид статьи"
+    },
+    "collapseArticleViewLabel": {
+        "message": "Сузить вид статьи"
+    },
+    "readingLayoutSettingsLabel": {
+        "message": "Настройки макета чтения"
+    },
+    "readingLayoutLabel": {
+        "message": "Макет чтения"
+    },
+    "closeReadingLayoutSettingsLabel": {
+        "message": "Закрыть настройки макета чтения"
+    },
+    "fontTypeLabel": {
+        "message": "Тип шрифта"
+    },
+    "fontSerifLabel": {
+        "message": "С засечками"
+    },
+    "fontSansSerifLabel": {
+        "message": "Без засечек"
+    },
+    "fontMonospaceLabel": {
+        "message": "Моноширинный"
+    },
+    "lineHeightLabel": {
+        "message": "Высота строки"
+    },
+    "paragraphSpacingLabel": {
+        "message": "Интервал между абзацами"
+    },
+    "letterSpacingLabel": {
+        "message": "Межбуквенный интервал"
+    },
+    "articleThemeLabel": {
+        "message": "Тема статьи"
+    },
+    "sepiaLabel": {
+        "message": "Сепия"
+    },
     "moveFeedSectionUp": {
         "message": "Переместить $1 вверх"
     },

@@ -83,6 +83,57 @@
     "closeFeedLayoutSettingsLabel": {
         "message": "Zavrieť nastavenia rozloženia prehľadu"
     },
+    "restoreArticleLayoutDefaultsLabel": {
+        "message": "Obnoviť predvolené nastavenia čítania"
+    },
+    "readingLayoutDefaultValueLabel": {
+        "message": "Predvolené"
+    },
+    "readingLayoutSaveErrorLabel": {
+        "message": "Nepodarilo sa uložiť nastavenia rozloženia čítania."
+    },
+    "expandArticleViewLabel": {
+        "message": "Rozšíriť zobrazenie článku"
+    },
+    "collapseArticleViewLabel": {
+        "message": "Zúžiť zobrazenie článku"
+    },
+    "readingLayoutSettingsLabel": {
+        "message": "Nastavenia rozloženia čítania"
+    },
+    "readingLayoutLabel": {
+        "message": "Rozloženie čítania"
+    },
+    "closeReadingLayoutSettingsLabel": {
+        "message": "Zavrieť nastavenia rozloženia čítania"
+    },
+    "fontTypeLabel": {
+        "message": "Typ písma"
+    },
+    "fontSerifLabel": {
+        "message": "Pätkové"
+    },
+    "fontSansSerifLabel": {
+        "message": "Bezpätkové"
+    },
+    "fontMonospaceLabel": {
+        "message": "Monospace"
+    },
+    "lineHeightLabel": {
+        "message": "Výška riadka"
+    },
+    "paragraphSpacingLabel": {
+        "message": "Medzera medzi odsekmi"
+    },
+    "letterSpacingLabel": {
+        "message": "Medzera medzi písmenami"
+    },
+    "articleThemeLabel": {
+        "message": "Téma článku"
+    },
+    "sepiaLabel": {
+        "message": "Sépiová"
+    },
     "moveFeedSectionUp": {
         "message": "Presunúť $1 nahor"
     },

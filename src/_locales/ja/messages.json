@@ -83,6 +83,57 @@
     "closeFeedLayoutSettingsLabel": {
         "message": "フィードのレイアウト設定を閉じる"
     },
+    "restoreArticleLayoutDefaultsLabel": {
+        "message": "読書設定を既定に戻す"
+    },
+    "readingLayoutDefaultValueLabel": {
+        "message": "既定"
+    },
+    "readingLayoutSaveErrorLabel": {
+        "message": "読書レイアウトの設定を保存できませんでした。"
+    },
+    "expandArticleViewLabel": {
+        "message": "記事表示を広げる"
+    },
+    "collapseArticleViewLabel": {
+        "message": "記事表示を狭める"
+    },
+    "readingLayoutSettingsLabel": {
+        "message": "読書レイアウト設定"
+    },
+    "readingLayoutLabel": {
+        "message": "読書レイアウト"
+    },
+    "closeReadingLayoutSettingsLabel": {
+        "message": "読書レイアウト設定を閉じる"
+    },
+    "fontTypeLabel": {
+        "message": "フォントの種類"
+    },
+    "fontSerifLabel": {
+        "message": "セリフ"
+    },
+    "fontSansSerifLabel": {
+        "message": "サンセリフ"
+    },
+    "fontMonospaceLabel": {
+        "message": "等幅"
+    },
+    "lineHeightLabel": {
+        "message": "行の高さ"
+    },
+    "paragraphSpacingLabel": {
+        "message": "段落間隔"
+    },
+    "letterSpacingLabel": {
+        "message": "文字間隔"
+    },
+    "articleThemeLabel": {
+        "message": "記事のテーマ"
+    },
+    "sepiaLabel": {
+        "message": "セピア"
+    },
     "moveFeedSectionUp": {
         "message": "$1を上へ移動"
     },

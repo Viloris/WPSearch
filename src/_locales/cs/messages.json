@@ -83,6 +83,57 @@
     "closeFeedLayoutSettingsLabel": {
         "message": "Zavřít nastavení rozvržení přehledu"
     },
+    "restoreArticleLayoutDefaultsLabel": {
+        "message": "Obnovit výchozí nastavení čtení"
+    },
+    "readingLayoutDefaultValueLabel": {
+        "message": "Výchozí"
+    },
+    "readingLayoutSaveErrorLabel": {
+        "message": "Nepodařilo se uložit nastavení rozvržení čtení."
+    },
+    "expandArticleViewLabel": {
+        "message": "Rozšířit zobrazení článku"
+    },
+    "collapseArticleViewLabel": {
+        "message": "Zúžit zobrazení článku"
+    },
+    "readingLayoutSettingsLabel": {
+        "message": "Nastavení rozvržení čtení"
+    },
+    "readingLayoutLabel": {
+        "message": "Rozvržení čtení"
+    },
+    "closeReadingLayoutSettingsLabel": {
+        "message": "Zavřít nastavení rozvržení čtení"
+    },
+    "fontTypeLabel": {
+        "message": "Typ písma"
+    },
+    "fontSerifLabel": {
+        "message": "Patkové"
+    },
+    "fontSansSerifLabel": {
+        "message": "Bezpatkové"
+    },
+    "fontMonospaceLabel": {
+        "message": "Neproporcionální"
+    },
+    "lineHeightLabel": {
+        "message": "Výška řádku"
+    },
+    "paragraphSpacingLabel": {
+        "message": "Mezery mezi odstavci"
+    },
+    "letterSpacingLabel": {
+        "message": "Proložení znaků"
+    },
+    "articleThemeLabel": {
+        "message": "Motiv článku"
+    },
+    "sepiaLabel": {
+        "message": "Sépiový"
+    },
     "moveFeedSectionUp": {
         "message": "Přesunout $1 nahoru"
     },

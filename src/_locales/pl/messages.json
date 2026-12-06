@@ -83,6 +83,57 @@
     "closeFeedLayoutSettingsLabel": {
         "message": "Zamknij ustawienia układu kanału"
     },
+    "restoreArticleLayoutDefaultsLabel": {
+        "message": "Przywróć domyślne ustawienia czytania"
+    },
+    "readingLayoutDefaultValueLabel": {
+        "message": "Domyślne"
+    },
+    "readingLayoutSaveErrorLabel": {
+        "message": "Nie udało się zapisać ustawień układu czytania."
+    },
+    "expandArticleViewLabel": {
+        "message": "Poszerz widok artykułu"
+    },
+    "collapseArticleViewLabel": {
+        "message": "Zwęź widok artykułu"
+    },
+    "readingLayoutSettingsLabel": {
+        "message": "Ustawienia układu czytania"
+    },
+    "readingLayoutLabel": {
+        "message": "Układ czytania"
+    },
+    "closeReadingLayoutSettingsLabel": {
+        "message": "Zamknij ustawienia układu czytania"
+    },
+    "fontTypeLabel": {
+        "message": "Krój pisma"
+    },
+    "fontSerifLabel": {
+        "message": "Szeryfowa"
+    },
+    "fontSansSerifLabel": {
+        "message": "Bezszeryfowa"
+    },
+    "fontMonospaceLabel": {
+        "message": "Monospace"
+    },
+    "lineHeightLabel": {
+        "message": "Wysokość wiersza"
+    },
+    "paragraphSpacingLabel": {
+        "message": "Odstęp między akapitami"
+    },
+    "letterSpacingLabel": {
+        "message": "Odstęp między literami"
+    },
+    "articleThemeLabel": {
+        "message": "Motyw artykułu"
+    },
+    "sepiaLabel": {
+        "message": "Sepia"
+    },
     "moveFeedSectionUp": {
         "message": "Przenieś $1 w górę"
     },

@@ -83,6 +83,57 @@
     "closeFeedLayoutSettingsLabel": {
         "message": "Feed-Layout-Einstellungen schließen"
     },
+    "restoreArticleLayoutDefaultsLabel": {
+        "message": "Leseeinstellungen auf Standard zurücksetzen"
+    },
+    "readingLayoutDefaultValueLabel": {
+        "message": "Standard"
+    },
+    "readingLayoutSaveErrorLabel": {
+        "message": "Die Einstellungen des Leselayouts konnten nicht gespeichert werden."
+    },
+    "expandArticleViewLabel": {
+        "message": "Artikelansicht verbreitern"
+    },
+    "collapseArticleViewLabel": {
+        "message": "Artikelansicht verkleinern"
+    },
+    "readingLayoutSettingsLabel": {
+        "message": "Leselayout-Einstellungen"
+    },
+    "readingLayoutLabel": {
+        "message": "Leselayout"
+    },
+    "closeReadingLayoutSettingsLabel": {
+        "message": "Leselayout-Einstellungen schließen"
+    },
+    "fontTypeLabel": {
+        "message": "Schriftart"
+    },
+    "fontSerifLabel": {
+        "message": "Serifenschrift"
+    },
+    "fontSansSerifLabel": {
+        "message": "Serifenlose Schrift"
+    },
+    "fontMonospaceLabel": {
+        "message": "Monospace"
+    },
+    "lineHeightLabel": {
+        "message": "Zeilenhöhe"
+    },
+    "paragraphSpacingLabel": {
+        "message": "Absatzabstand"
+    },
+    "letterSpacingLabel": {
+        "message": "Zeichenabstand"
+    },
+    "articleThemeLabel": {
+        "message": "Artikelthema"
+    },
+    "sepiaLabel": {
+        "message": "Sepia"
+    },
     "moveFeedSectionUp": {
         "message": "$1 nach oben verschieben"
     },

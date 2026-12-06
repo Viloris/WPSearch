@@ -83,6 +83,57 @@
     "closeFeedLayoutSettingsLabel": {
         "message": "Chiudi le impostazioni del layout del feed"
     },
+    "restoreArticleLayoutDefaultsLabel": {
+        "message": "Ripristina le impostazioni di lettura predefinite"
+    },
+    "readingLayoutDefaultValueLabel": {
+        "message": "Predefinito"
+    },
+    "readingLayoutSaveErrorLabel": {
+        "message": "Impossibile salvare le impostazioni del layout di lettura."
+    },
+    "expandArticleViewLabel": {
+        "message": "Allarga la vista dell’articolo"
+    },
+    "collapseArticleViewLabel": {
+        "message": "Riduci la vista dell’articolo"
+    },
+    "readingLayoutSettingsLabel": {
+        "message": "Impostazioni del layout di lettura"
+    },
+    "readingLayoutLabel": {
+        "message": "Layout di lettura"
+    },
+    "closeReadingLayoutSettingsLabel": {
+        "message": "Chiudi le impostazioni del layout di lettura"
+    },
+    "fontTypeLabel": {
+        "message": "Tipo di carattere"
+    },
+    "fontSerifLabel": {
+        "message": "Con grazie"
+    },
+    "fontSansSerifLabel": {
+        "message": "Senza grazie"
+    },
+    "fontMonospaceLabel": {
+        "message": "Monospaziato"
+    },
+    "lineHeightLabel": {
+        "message": "Altezza riga"
+    },
+    "paragraphSpacingLabel": {
+        "message": "Spaziatura dei paragrafi"
+    },
+    "letterSpacingLabel": {
+        "message": "Spaziatura delle lettere"
+    },
+    "articleThemeLabel": {
+        "message": "Tema dell’articolo"
+    },
+    "sepiaLabel": {
+        "message": "Seppia"
+    },
     "moveFeedSectionUp": {
         "message": "Sposta $1 verso l'alto"
     },

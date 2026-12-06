@@ -83,6 +83,57 @@
     "closeFeedLayoutSettingsLabel": {
         "message": "Zatvori postavke izgleda sažetka"
     },
+    "restoreArticleLayoutDefaultsLabel": {
+        "message": "Vrati zadane postavke čitanja"
+    },
+    "readingLayoutDefaultValueLabel": {
+        "message": "Zadano"
+    },
+    "readingLayoutSaveErrorLabel": {
+        "message": "Nije moguće spremiti postavke izgleda čitanja."
+    },
+    "expandArticleViewLabel": {
+        "message": "Proširi prikaz članka"
+    },
+    "collapseArticleViewLabel": {
+        "message": "Suzi prikaz članka"
+    },
+    "readingLayoutSettingsLabel": {
+        "message": "Postavke izgleda čitanja"
+    },
+    "readingLayoutLabel": {
+        "message": "Izgled čitanja"
+    },
+    "closeReadingLayoutSettingsLabel": {
+        "message": "Zatvori postavke izgleda čitanja"
+    },
+    "fontTypeLabel": {
+        "message": "Vrsta fonta"
+    },
+    "fontSerifLabel": {
+        "message": "Serif"
+    },
+    "fontSansSerifLabel": {
+        "message": "Sans-serif"
+    },
+    "fontMonospaceLabel": {
+        "message": "Monospace"
+    },
+    "lineHeightLabel": {
+        "message": "Visina retka"
+    },
+    "paragraphSpacingLabel": {
+        "message": "Razmak između odlomaka"
+    },
+    "letterSpacingLabel": {
+        "message": "Razmak između slova"
+    },
+    "articleThemeLabel": {
+        "message": "Tema članka"
+    },
+    "sepiaLabel": {
+        "message": "Sepija"
+    },
     "moveFeedSectionUp": {
         "message": "Pomakni $1 prema gore"
     },
