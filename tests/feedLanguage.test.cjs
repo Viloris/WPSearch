@@ -59,7 +59,7 @@ function getFeedLayoutControls(panel) {
 }
 
 function installPopupModules(modules, storage, globals = {}) {
-    modules["./useFeeContent"] = { useFeedContent: () => ({}) };
+    modules["./useFeedContent"] = { useFeedContent: () => ({}) };
     const shared = {
         react: modules.react,
         loglevel: modules.loglevel,
@@ -316,6 +316,7 @@ test("feed section order moves, persists, and restores without changing visibili
         loglevel: log,
         "src/settings/settings": { setSettings: async () => {} },
         "../common/generateLangOptions": { getWikipediaLanguages: () => [] },
+        "../common/i18n": { fetchDefaultLanguages: () => ["en", "hu"] },
         "../settings/defaultSettings": defaults,
         "./popupStorage": popupStorage
     }, storage);
@@ -406,7 +407,7 @@ test("feed content reloads for language changes and ignores aborted responses", 
             }
         }
     };
-    const { useFeedContent } = loadComponent("popup/components/useFeeContent.js", {
+    const { useFeedContent } = loadComponent("popup/components/useFeedContent.js", {
         react,
         loglevel: { error: (...args) => errors.push(args) },
         "../../api/wikipediaApi": {
@@ -628,6 +629,153 @@ test("changing the feed language updates the selection", () => {
     assert.equal(hiddenFeed.props.hidden, true);
 });
 
+test("pinned languages match the dropdown when configured and current languages differ", () => {
+    const state = [];
+    let index = 0;
+    const react = {
+        ...React,
+        useState: (initial) => {
+            const current = index++;
+            if (!(current in state)) state[current] = typeof initial === "function" ? initial() : initial;
+            return [state[current], (value) => { state[current] = value; }];
+        },
+        useRef: (value) => ({ current: value })
+    };
+    const defaults = ["cs", "hu", "en", null];
+    const { useFeedSettings } = loadComponent("popup/useFeedSettings.js", {
+        react,
+        loglevel: { error: () => {} },
+        "src/settings/settings": { setSettings: async () => {} },
+        "../common/generateLangOptions": { getWikipediaLanguages: () => [] },
+        "../common/i18n": { fetchDefaultLanguages: () => defaults },
+        "../settings/defaultSettings": {
+            FEED_LAYOUT_SETTINGS: feedLayoutSettings,
+            getDefaultLangs: () => ({ targetLang: "cs", secondTargetLang: "en" })
+        },
+        "./popupStorage": {
+            getStoredFeedLanguageOptions: () => ["fr", "hu"],
+            getStoredFeedSectionOrder: () => [],
+            saveFeedLanguageOptions: () => true
+        }
+    });
+    const { ArticleHeader } = loadComponent("popup/components/featuredArticle/Labels.js", {
+        react,
+        "../../../common/i18n": { fetchDefaultLanguages: () => defaults, getLocaleMessage: (key) => key },
+        "../../../common/urlUtils": { getWikipediaName: (language) => language, getWikipediaLanguageCode: () => "" },
+        "./feedSectionMessages": {},
+        "../../icons/settings-solar.svg": { __esModule: true, default: () => null }
+    });
+    const render = () => { index = 0; return useFeedSettings(); };
+    let settings = render();
+    settings.setFeedLangState("de");
+    settings = render();
+    const select = getLanguageSelect(ArticleHeader, {
+        language: settings.feedLang, feedLanguageOptions: settings.feedLanguageOptions
+    });
+    const dropdownLanguages = React.Children.toArray(select.props.children)
+        .filter((child) => !child.props.disabled && child.props.value !== "default")
+        .map((child) => child.props.value);
+    assert.deepEqual(Array.from(settings.pinnedLanguages), dropdownLanguages);
+    assert.deepEqual(dropdownLanguages, ["cs", "hu", "en", "de", "fr"]);
+    assert.deepEqual(Array.from(settings.defaultFeedLanguages), ["cs", "hu", "en"]);
+
+    settings.handleRemoveFeedLanguage("de");
+    settings = render();
+    assert.deepEqual(Array.from(settings.pinnedLanguages), ["cs", "hu", "en", "fr"]);
+});
+
+test("an unsaved current language remains pinned when switching or editing other languages", () => {
+    let state = [];
+    let index = 0;
+    let failSave = false;
+    let defaultFeedLanguages = ["en", "hu"];
+    const stored = {};
+    const errors = [];
+    const storage = {
+        getItem: (key) => stored[key] ?? null,
+        setItem: (key, value) => {
+            if (failSave) throw new Error("Storage unavailable");
+            stored[key] = value;
+        }
+    };
+    const react = {
+        ...React,
+        useState: (initial) => {
+            const current = index++;
+            if (!(current in state)) state[current] = typeof initial === "function" ? initial() : initial;
+            return [state[current], (value) => { state[current] = value; }];
+        },
+        useRef: (value) => ({ current: value })
+    };
+    const defaults = {
+        FEED_LAYOUT_SETTINGS: feedLayoutSettings,
+        getDefaultLangs: () => ({ targetLang: "en", secondTargetLang: "hu" })
+    };
+    const log = { error: (...args) => errors.push(args) };
+    const popupStorage = loadComponent("popup/popupStorage.js", {
+        loglevel: log,
+        "../common/constans": { CONFIG: { navigationMenu: {} } },
+        "../common/urlUtils": { getWikipediaLanguageCode: () => "" },
+        "../settings/defaultSettings": defaults
+    }, storage);
+    const { useFeedSettings } = loadComponent("popup/useFeedSettings.js", {
+        react,
+        loglevel: log,
+        "src/settings/settings": { setSettings: async () => {} },
+        "../common/generateLangOptions": { getWikipediaLanguages: () => [] },
+        "../common/i18n": { fetchDefaultLanguages: () => defaultFeedLanguages },
+        "../settings/defaultSettings": defaults,
+        "./popupStorage": popupStorage
+    }, storage);
+    const render = () => { index = 0; return useFeedSettings(); };
+    let settings = render();
+    settings.setFeedLangState("de");
+    settings = render();
+    settings.setFeedLang("en");
+    settings = render();
+    assert.deepEqual(JSON.parse(stored.popupFeedLanguageOptions), ["de"]);
+    assert.deepEqual(Array.from(settings.pinnedLanguages), ["en", "hu", "de"]);
+
+    state = [];
+    settings = render();
+    settings.setFeedLangState("en");
+    settings = render();
+    assert.deepEqual(Array.from(settings.pinnedLanguages), ["en", "hu", "de"]);
+    settings.handleRemoveFeedLanguage("de");
+    settings = render();
+    assert.deepEqual(Array.from(settings.pinnedLanguages), ["en", "hu"]);
+
+    settings.setFeedLangState("fr");
+    settings = render();
+    failSave = true;
+    settings.setFeedLang("en");
+    settings = render();
+    assert.equal(settings.feedLang, "fr");
+    assert.equal(errors.length, 1);
+    failSave = false;
+    settings.handleAddFeedLanguage({ value: "it" });
+    settings = render();
+    assert.deepEqual(JSON.parse(stored.popupFeedLanguageOptions), ["fr", "it"]);
+    assert.equal(settings.feedLang, "it");
+
+    settings.setFeedLangState("pt");
+    settings = render();
+    settings.handleRemoveFeedLanguage("it");
+    settings = render();
+    assert.deepEqual(JSON.parse(stored.popupFeedLanguageOptions), ["fr", "pt"]);
+    settings.handleRemoveFeedLanguage("pt");
+    settings = render();
+    assert.deepEqual(JSON.parse(stored.popupFeedLanguageOptions), ["fr"]);
+
+    defaultFeedLanguages = ["xx", "hu", "fr"];
+    settings.setFeedLangState("en");
+    settings = render();
+    settings.handleRemoveFeedLanguage("en");
+    settings = render();
+    assert.equal(settings.feedLang, "hu");
+    assert.equal(settings.pinnedLanguages.includes("en"), false);
+});
+
 test("the language list saves added languages and restores them in the dropdown", () => {
     const state = [];
     let index = 0;
@@ -658,7 +806,10 @@ test("the language list saves added languages and restores them in the dropdown"
     const modules = new Proxy({
         react,
         loglevel: { error: (...args) => errors.push(args) },
-        "../../common/i18n": { getUILanguage: () => "en", getLocaleMessage: (key) => key },
+        "../../common/i18n": {
+            getUILanguage: () => "en", getLocaleMessage: (key) => key,
+            fetchDefaultLanguages: () => ["en", "hu"]
+        },
         "../../common/constans": {
             CONFIG: { navigationMenu: { HOME: "home", SEARCH: "search", FAVORITES: "favorites", HISTORY: "history" } }
         },
@@ -732,7 +883,8 @@ test("the language list saves added languages and restores them in the dropdown"
             else if (node.type === "li") {
                 const [text, button] = React.Children.toArray(node.props.children);
                 rows.push({ text, button });
-            } else walk(node.props.children, rows);
+            } else if (typeof node.type === "function") walk(node.type(node.props), rows);
+            else walk(node.props.children, rows);
         }
         return rows;
     };
@@ -746,7 +898,11 @@ test("the language list saves added languages and restores them in the dropdown"
         children = render();
         return panelRows(children);
     };
-    const press = (rows, text) => rows.find((row) => row.text === text).button.props.onClick();
+    const press = (rows, text) => {
+        const button = rows.find((row) => row.text === text).button;
+        const element = typeof button.type === "function" ? button.type(button.props) : button;
+        element.props.onClick();
+    };
 
     children = render();
     feed = children.find((child) => child.type === noop && child.props.setSelectLanguage);
@@ -832,15 +988,18 @@ test("language list can be searched and cleared", () => {
         onClose: () => { }
     });
     const listNames = () => {
-        const body = React.Children.toArray(render().props.children)[2];
+        const bodyElement = React.Children.toArray(render().props.children)[2];
+        const body = bodyElement.type(bodyElement.props);
         const list = React.Children.toArray(body.props.children)[0];
-        return React.Children.toArray(list.props.children).map((row) =>
-            React.Children.toArray(row.props.children)[0]
-        );
+        return React.Children.toArray(list.props.children).map((row) => {
+            const element = typeof row.type === "function" ? row.type(row.props) : row;
+            return React.Children.toArray(element.props.children)[0];
+        });
     };
 
     let children = React.Children.toArray(render().props.children);
-    const [input, clearButton] = React.Children.toArray(children[1].props.children);
+    const search = children[1].type(children[1].props);
+    const [input, clearButton] = React.Children.toArray(search.props.children);
     assert.equal(input.props["aria-label"], "searchLabel");
 
     input.props.onChange({ target: { value: " DEU " } });
@@ -912,7 +1071,10 @@ test("feed and search scroll positions survive navigation and article overlays",
                 navigationMenu: { HOME: "home", SEARCH: "search", FAVORITES: "favorites", HISTORY: "history" }
             }
         },
-        "../../common/i18n": { getUILanguage: () => "en", getTargetLang: () => "en" },
+        "../../common/i18n": {
+            getUILanguage: () => "en", getTargetLang: () => "en",
+            fetchDefaultLanguages: () => ["en", "hu"]
+        },
         "../../common/urlUtils": {
             getTabInfo: async () => ({}),
             getWikipediaName: (language) => language,
@@ -946,7 +1108,7 @@ test("feed and search scroll positions survive navigation and article overlays",
     });
     let feedRequest;
     const setFailedImages = () => { };
-    modules["./useFeeContent"] = {
+    modules["./useFeedContent"] = {
         useFeedContent: (request) => {
             feedRequest = request;
             return { setFailedImages };

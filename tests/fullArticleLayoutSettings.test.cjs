@@ -58,6 +58,9 @@ function loadSettings(storageValue, loggedErrors = []) {
                 return { getLocaleMessage: getTestLocaleMessage };
             }
             if (name === "./layoutRangeValues") return rangeValues;
+            if (name === "./layoutConfig.json") {
+                return require("../src/popup/components/fullArticleView/layoutConfig.json");
+            }
             if (name === "loglevel") {
                 return { error: (...args) => loggedErrors.push(args) };
             }
