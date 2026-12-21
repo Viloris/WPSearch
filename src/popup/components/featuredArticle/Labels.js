@@ -7,7 +7,7 @@ import SettingsIcon from "../../icons/settings-solar.svg";
 export function ArticleHeader({ language, feedLanguageOptions = [], setFeedLang, setSelectLanguage, onOpenFeedLayout }) {
     const feedLangSettingLabel = getLocaleMessage("feedLangSettingLabel");
     const feedLayoutSettingsLabel = getLocaleMessage("feedLayoutSettingsLabel");
-    const defaultLangs = [...new Set([...fetchDefaultLanguages(), language])];
+    const defaultLangs = [...new Set([...fetchDefaultLanguages(), language].filter(Boolean))];
 
     const savedLanguageCodes = feedLanguageOptions.map(
         (option) => getWikipediaLanguageCode(option) || option
@@ -16,9 +16,9 @@ export function ArticleHeader({ language, feedLanguageOptions = [], setFeedLang,
 
     return (
         <>
-            <h1 className="featuredArticleTitle">
+            {/*  <h1 className="featuredArticleTitle">
                 Feed
-            </h1>
+            </h1> */}
             <h1>
                 {getWikipediaName(language)}
                 <FeedLayoutButton

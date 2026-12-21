@@ -30,12 +30,14 @@ function SearchTerm({ term, index, handleHistorySelect }) {
 }
 
 function TermLink({ handleHistorySelect, term }) {
-    return <a
-        onClick={() => handleHistorySelect(term)}
-        type="button"
-    >
-        {term}
-    </a>;
+    return (
+        <a
+            onClick={() => handleHistorySelect(term)}
+            type="button"
+        >
+            {term}
+        </a>
+    );
 }
 
 function Separator() {

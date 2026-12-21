@@ -20,75 +20,148 @@ export function SelectLanguage({
 
   return (
     <div className="select-language-element">
-      <div className="select-language-header">
-        <span>{getLocaleMessage("selectFeedSource")}</span>
-        <button
-          type="button"
-          className="select-language-close"
-          aria-label={closeLabel}
-          title={closeLabel}
-          onClick={onClose}
-        >
-          ×
-        </button>
-      </div>
-      <div className="select-language-search">
-        <input
-          type="text"
-          id="search"
-          className="select-language-search-input"
-          name="search"
-          aria-label={getLocaleMessage("searchLabel")}
-          value={searchTerm}
-          onChange={(event) => setSearchTerm(event.target.value)}
+      <SelectLanguageHeader
+        closeLabel={closeLabel}
+        onClose={onClose}
+      />
+      <SelectLanguageSearch
+        searchTerm={searchTerm}
+        setSearchTerm={setSearchTerm}
+      />
+      <LanguageSelector
+        pinnedLanguages={pinnedLanguages}
+        languageNames={languageNames}
+        defaultLanguages={defaultLanguages}
+        onRemove={onRemove}
+        filteredLanguages={filteredLanguages}
+        onAdd={onAdd}
+      />
+    </div>
+  );
+}
+
+function LanguageSelector({ pinnedLanguages, languageNames, defaultLanguages, onRemove, filteredLanguages, onAdd }) {
+  return (
+    <div className="select-language-body">
+      {pinnedLanguages.length > 0 && (
+        <>
+          <ol>
+            {pinnedLanguages.map((lang) => {
+              const name = languageNames.get(lang) || lang;
+              return (
+                <PinnedLanguageItem
+                  key={lang}
+                  lang={lang}
+                  name={name}
+                  defaultLanguages={defaultLanguages}
+                  onRemove={onRemove}
+                />
+              );
+            })}
+          </ol>
+          <hr />
+        </>
+      )}
+      <ol>
+        {filteredLanguages
+          .filter((lang) => !pinnedLanguages.includes(lang.value))
+          .map((lang) => (
+            <LanguageItem
+              key={lang.value}
+              lang={lang}
+              onAdd={onAdd}
+            />
+          ))}
+      </ol>
+    </div>
+  );
+}
+
+function LanguageItem({ lang, onAdd }) {
+  return (
+    <li key={lang.value}>
+      {lang.name}
+      <AddLanguageButton
+        lang={lang}
+        onAdd={onAdd}
+      />
+    </li>
+  );
+}
+
+function AddLanguageButton({ onAdd, lang }) {
+  return <button
+    type="button"
+    onClick={() => onAdd(lang)}
+  >
+    +
+  </button>;
+}
+
+function PinnedLanguageItem({ lang, name, defaultLanguages, onRemove }) {
+  return (
+    <li key={lang}>
+      {name}
+      {!defaultLanguages.includes(lang) && (
+        <RemoveButton
+          lang={lang}
+          name={name}
+          onRemove={onRemove}
         />
-        <button
-          type="button"
-          className="select-language-search-clear"
-          aria-label={getLocaleMessage("clear")}
-          onClick={() => setSearchTerm("")}
-        >
-          ×
-        </button>
-      </div>
-      <div className="select-language-body">
-        {pinnedLanguages.length > 0 && (
-          <>
-            <ol>
-              {pinnedLanguages.map((lang) => {
-                const name = languageNames.get(lang) || lang;
-                return (
-                  <li key={lang}>
-                    {name}
-                    {!defaultLanguages.includes(lang) && (
-                      <button
-                        type="button"
-                        aria-label={`${getLocaleMessage("clear")} ${name}`}
-                        onClick={() => onRemove(lang)}
-                      >
-                        <TrashIcon aria-hidden="true" />
-                      </button>
-                    )}
-                  </li>
-                );
-              })}
-            </ol>
-            <hr />
-          </>
-        )}
-        <ol>
-          {filteredLanguages
-            .filter((lang) => !pinnedLanguages.includes(lang.value))
-            .map((lang) => (
-              <li key={lang.value}>
-                {lang.name}
-                <button type="button" onClick={() => onAdd(lang)}>
-                  +
-                </button>
-              </li>
-            ))}
-        </ol>
-      </div>
+      )}
+    </li>
+  );
+}
+
+function RemoveButton({ name, onRemove, lang }) {
+  return (
+    <button
+      type="button"
+      aria-label={`${getLocaleMessage("clear")} ${name}`}
+      onClick={() => onRemove(lang)}
+    >
+      <TrashIcon aria-hidden="true" />
+    </button>
+  );
+}
+
+function SelectLanguageSearch({ searchTerm, setSearchTerm }) {
+  return (
+    <div className="select-language-search">
+      <input
+        type="text"
+        id="search"
+        className="select-language-search-input"
+        name="search"
+        aria-label={getLocaleMessage("searchLabel")}
+        value={searchTerm}
+        onChange={(event) => setSearchTerm(event.target.value)}
+      />
+      <button
+        type="button"
+        className="select-language-search-clear"
+        aria-label={getLocaleMessage("clear")}
+        onClick={() => setSearchTerm("")}
+      >
+        ×
+      </button>
+    </div>
+  );
+}
+
+function SelectLanguageHeader({ closeLabel, onClose }) {
+  return (
+    <div className="select-language-header">
+      <span>{getLocaleMessage("selectFeedSource")}</span>
+      <button
+        type="button"
+        className="select-language-close"
+        aria-label={closeLabel}
+        title={closeLabel}
+        onClick={onClose}
+      >
+        ×
+      </button>
     </div>
   );
 }
