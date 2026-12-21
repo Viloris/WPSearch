@@ -25,7 +25,7 @@ import { CONFIG } from "../../common/constans";
 import { extractTextFromHtml } from "../../common/htmlUtils";
 import { RecentSearch } from "./RecentSearch";
 import { FeedLayoutSettings } from "./FeedLayout";
-import { useFeedContent } from "./useFeeContent";
+import { useFeedContent } from "./useFeedContent";
 
 const { HOME, SEARCH, FAVORITES, HISTORY } = CONFIG.navigationMenu;
 const UILanguage = getUILanguage();
