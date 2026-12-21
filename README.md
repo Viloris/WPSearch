@@ -77,15 +77,17 @@ npm run open-analyzer  # open bundle analyzer on localhost
 
 ### Coding conventions
 
-- React (16.13) with functional/stateless components
+- React 18 with functional components and hooks
 - ES6+ syntax via Babel, SCSS modules compiled by webpack
-- Linting with ESLint (`npm run lint` can be added)
+- Linting with ESLint (`npm run lint`)
 
 ## ✅ Testing & Linting
 
-Currently there are no automated tests in the repo; contributors are encouraged to add Jest/RTL or similar. ESLint configurations are provided in `eslint.config.mjs`.
+Automated tests use Node.js's built-in test runner; run them with `npm test`.
+Run `npm run lint` to check the source with ESLint. Both checks run in GitHub
+Actions for pushes and pull requests.
 
-> Tip: run `npx eslint "src/**/*.js"` to check code style.
+The tests are in `tests/` and use the `.test.cjs` suffix.
 
 ## 🧩 Building & Packaging
 
@@ -183,7 +185,8 @@ Contributions are welcome! Please follow these steps:
 3. Commit your changes with clear messages.
 4. Submit a pull request describing the problem and your solution.
 
-See `CONTRIBUTING.md` (not yet present) for detailed guidelines. You can start by adding tests, improving docs, or updating dependencies.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for local setup, test, lint, and
+contribution guidance.
 
 ## 📜 License
 

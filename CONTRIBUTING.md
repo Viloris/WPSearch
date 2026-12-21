@@ -5,7 +5,15 @@ Köszönjük, hogy hozzájárulsz a WPSearch-hoz! Ez egy rövid útmutató a hel
 - Telepítés
 
 ```bash
-npm install
+npm ci
+```
+
+- Automatizált tesztek
+
+Futtasd a Node.js beépített tesztfuttatóját:
+
+```bash
+npm test
 ```
 
 - Linter
@@ -14,6 +22,12 @@ Futtasd az ESLint-et a forrásfájlokon:
 
 ```bash
 npm run lint
+```
+
+- Production build ellenőrzése
+
+```bash
+npm run build
 ```
 
 - Fejlesztés
@@ -30,12 +44,6 @@ A `src/popup/components/PopupPage.js` hangolja össze a popup nézeteit.
 A keresés, a teljes cikkek, a feed beállításai és az inicializálás a
 `src/popup/` megfelelő hookjaiban találhatók; a popup tárolási segédfüggvényei
 a `popupStorage.js` fájlban vannak.
-
-Az automatizált tesztek futtatása:
-
-```bash
-node --test tests/*.test.cjs
-```
 
 - Beállítások cache és listener API
 
