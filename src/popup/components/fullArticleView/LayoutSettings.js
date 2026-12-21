@@ -14,7 +14,8 @@ import config from "./layoutConfig.json";
 export const LAYOUT_STORAGE_KEY = "fullArticleLayoutSettings";
 export const DEFAULT_LAYOUT_SETTINGS = Object.freeze({ ...config.DEFAULT_LAYOUT });
 
-const isFontType = (value) => config.FONT_OPTIONS.some((option) => option.value === value);
+const { FONT_OPTIONS, THEME_OPTIONS } = config;
+const isFontType = (value) => FONT_OPTIONS.some((option) => option.value === value);
 const isTheme = (value) => ["light", "sepia", "dark"].includes(value);
 const clampRangeValue = (value, fallback) => (
     Number.isInteger(value) && value >= RANGE_MIN && value <= RANGE_MAX ? value : fallback
@@ -118,11 +119,18 @@ export function LayoutSettings({ settings, onSettingChange, onReset, onClose }) 
                 value={settings.fontSize}
                 onSettingChange={onSettingChange}
             />
-            <span className="layoutSettings-label" id="fullArticleFontTypeLabel">
+            <span
+                className="layoutSettings-label"
+                id="fullArticleFontTypeLabel"
+            >
                 {getLocaleMessage("fontTypeLabel")}
             </span>
-            <div className="layoutSettings-options" role="group" aria-labelledby="fullArticleFontTypeLabel">
-                {config.FONT_OPTIONS.map(({ label, labelKey, value }) => (
+            <div
+                aria-labelledby="fullArticleFontTypeLabel"
+                className="layoutSettings-options"
+                role="group"
+            >
+                {FONT_OPTIONS.map(({ label, labelKey, value }) => (
                     <button
                         key={value}
                         type="button"
@@ -162,7 +170,7 @@ export function LayoutSettings({ settings, onSettingChange, onReset, onClose }) 
                 role="group"
                 aria-label={getLocaleMessage("articleThemeLabel")}
             >
-                {config.THEME_OPTIONS.map(([theme, labelKey]) => (
+                {THEME_OPTIONS.map(([theme, labelKey]) => (
                     <button
                         key={theme}
                         type="button"
