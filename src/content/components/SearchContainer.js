@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import log from "loglevel";
 import browser from "webextension-polyfill";
 import { getSettings } from "src/settings/settings.js";
@@ -55,6 +55,7 @@ export default function SearchContainer({
 
   const [results, setResults] = useState([]);
   const [favorites, setFavorites] = useState([]);
+  const searchRequestId = useRef(0);
 
   useEffect(() => {
     return observeFavorites(setFavorites);
@@ -93,13 +94,18 @@ export default function SearchContainer({
         clickedPos !== null;
 
       const position = useClicked ? clickedPos : selectedPosition;
+      const requestId = ++searchRequestId.current;
 
       try {
         const res = await wpSearchText(selectedText);
+        if (requestId !== searchRequestId.current) return;
+
         setPanel({ show: true, position });
         setButton((b) => ({ ...b, show: false }));
         setResults(res);
       } catch (error) {
+        if (requestId !== searchRequestId.current) return;
+
         log.error("SearchContainer.showPanel failed", {
           selectedText,
           error
@@ -114,6 +120,7 @@ export default function SearchContainer({
   }, []);
 
   const hidePanel = useCallback(() => {
+    searchRequestId.current += 1;
     setPanel((p) => ({ ...p, show: false }));
   }, []);
 
@@ -131,7 +138,6 @@ export default function SearchContainer({
 
   useEffect(() => {
     if (!selectedText) return;
-    let isMounted = true;
 
     const initializeSearch = async () => {
       if (shouldWPSearch) {
@@ -141,12 +147,12 @@ export default function SearchContainer({
       }
     };
 
-    if (!panel.show && !button.show && isMounted) {
+    if (!panel.show && !button.show) {
       initializeSearch();
     }
 
     return () => {
-      isMounted = false;
+      searchRequestId.current += 1;
     };
   }, [
     button.show,
