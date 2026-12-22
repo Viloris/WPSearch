@@ -1,7 +1,8 @@
 import browser from "webextension-polyfill";
 import log from "loglevel";
-import { initSettings, handleSettingsChange, addSettingsChangeListener } from "src/settings/settings";
+import { initSettings, getSettings, handleSettingsChange, addSettingsChangeListener } from "src/settings/settings";
 import { updateLogLevel, overWriteLogLevel } from "src/common/log";
+import { fetchDailyFeaturedArticle } from "../api/wikipediaApi";
 import onInstalledListener from "./onInstalledListener";
 import {
   showMenus,
@@ -33,4 +34,15 @@ const init = async () => {
   log.info(logDir, "init()");
   showMenus();
 };
-init();
+const initialization = init();
+const preloadFeed = async () => {
+  try {
+    await initialization;
+    await fetchDailyFeaturedArticle(getSettings("feedLang"));
+  } catch (error) {
+    log.warn(logDir, "Failed to preload feed", error);
+  }
+};
+
+browser.runtime.onStartup.addListener(preloadFeed);
+void preloadFeed();
